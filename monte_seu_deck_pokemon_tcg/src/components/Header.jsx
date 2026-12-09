@@ -79,6 +79,14 @@ const Header = () => {
       alignItems: "center",
       gap: isMobile ? "10px" : "15px",
     },
+    linkUsuario: {
+      textDecoration: "none",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "4px",
+      cursor: "pointer",
+    },
     botaoIcone: {
       background: "none",
       border: "none",
@@ -113,12 +121,14 @@ const Header = () => {
           ))}
         </ul>
 
-        <button
-          style={styleHeader.botaoIcone}
-          aria-label="Perfil do utilizador"
+        <Link
+          to="/Login"
+          style={styleHeader.linkUsuario}
+          onClick={() => setMenuAberto(false)}
+          aria-label="Ir para tela de Login"
         >
           <FaRegUserCircle size={isMobile ? 30 : 35} color="#ff007f" />
-        </button>
+        </Link>
 
         {isMobile && (
           <button
