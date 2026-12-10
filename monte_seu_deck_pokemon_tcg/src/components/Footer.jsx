@@ -34,6 +34,7 @@ const Footer = () => {
             marginTop: "auto",
             backgroundColor: "#330659",
             color: "#FFFFFF",
+            fontFamily: "'Montserrat', sans-serif",
             padding: isMobile ? "20px 16px" : "18px 30px",
             boxSizing: "border-box",
             display: "flex",
@@ -44,8 +45,9 @@ const Footer = () => {
         },
         titulo: {
             margin: 0,
+            fontFamily: "'Montserrat', sans-serif",
             fontSize: isMobile ? "13px" : "14px",
-            fontWeight: "600",
+            fontWeight: 600,
             textAlign: "center",
             lineHeight: 1.4,
         },
@@ -70,8 +72,9 @@ const Footer = () => {
             gap: "8px",
             color: "#FFFFFF",
             textDecoration: "none",
+            fontFamily: "'Montserrat', sans-serif",
             fontSize: isMobile ? "13px" : "14px",
-            fontWeight: "500",
+            fontWeight: 500,
             lineHeight: 1.3,
             textAlign: "center",
             flexWrap: "wrap",
@@ -85,6 +88,7 @@ const Footer = () => {
             height: "20px",
             borderRadius: "50%",
             backgroundColor: "#4b2c7a",
+            flexShrink: 0,
         },
     };
 
