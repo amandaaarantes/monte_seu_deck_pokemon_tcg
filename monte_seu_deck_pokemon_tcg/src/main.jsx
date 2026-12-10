@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import LandingPage from './app/LandingPage'
 import Login from './app/Login'
 import Cadastro from './app/Cadastro'
+import MyDecks from './app/MyDecks/MyDecks'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -13,6 +14,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/cadastro" element={<Cadastro />} />
+        <Route path="/meus-decks" element={<MyDecks />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

@@ -1,6 +1,7 @@
 import CardDeck from "../../components/CardDeck/CardDeck";
 import './MyDecks.css'
-
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
 const MyDecks = () => {
 
 
@@ -56,20 +57,31 @@ const MyDecks = () => {
     };
 
     return (
-        <section className="my-decks-grid">
-            {decksData.map((deck) => (
-                <CardDeck
-                key={deck.id}
-                id={deck.id}
-                title={deck.title}
-                imgUrl={deck.imgUrl}
-                imgAlt={deck.imgAlt}
-                onEdit={handleEditDeck}
-                onView={handleViewDeck}
-                onDelete={handleDeleteDeck}
-                />
-            ))}
-        </section>
+        <div>
+            <header>
+                <Header />
+            </header>
+
+            <section className="my-decks-grid">
+                {decksData.map((deck) => (
+                    <CardDeck
+                    key={deck.id}
+                    id={deck.id}
+                    title={deck.title}
+                    imgUrl={deck.imgUrl}
+                    imgAlt={deck.imgAlt}
+                    onEdit={handleEditDeck}
+                    onView={handleViewDeck}
+                    onDelete={handleDeleteDeck}
+                    />
+                ))}
+            </section>
+
+            <footer>
+                <Footer />
+            </footer>
+        </div>
+        
 
     );
 }
