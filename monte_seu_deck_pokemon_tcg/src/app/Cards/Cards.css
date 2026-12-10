@@ -1,0 +1,156 @@
+main:has(.cards-container) {
+  background-color: #222222;
+  min-height: calc(100vh - 80px);
+  width: 100%;
+  padding: 36px 30px 48px;
+  box-sizing: border-box;
+}
+
+.cards-container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-bar {
+  width: 100%;
+  max-width: 720px;
+  height: 44px;
+  margin: 0 auto 30px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.search-bar input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e1e1e;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0;
+}
+
+.search-bar input::placeholder {
+  color: #555555;
+  font-style: italic;
+}
+
+.search-bar i {
+  color: #1e1e1e;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.filters-wrapper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.filters-wrapper span {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.filter-select-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.filter-select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid #1b1b2f;
+  border-bottom: 2px solid #1b1b2f;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+
+.filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 6px 34px 6px 16px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1b1b2f;
+  cursor: pointer;
+  outline: none;
+  transition: filter 0.15s ease;
+}
+
+.filter-select:hover {
+  filter: brightness(1.06);
+}
+
+.filter-select-active {
+  border-color: #ffffff;
+}
+
+.filter-pokemon {
+  background-color: #9ec5f8;
+}
+
+.filter-treinador {
+  background-color: #eb8ac9;
+}
+
+.filter-energia {
+  background-color: #c39ef8;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  main:has(.cards-container) {
+    padding: 24px 16px 36px;
+  }
+
+  .search-bar {
+    margin-bottom: 22px;
+  }
+
+  .filters-wrapper {
+    margin-bottom: 24px;
+    gap: 10px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

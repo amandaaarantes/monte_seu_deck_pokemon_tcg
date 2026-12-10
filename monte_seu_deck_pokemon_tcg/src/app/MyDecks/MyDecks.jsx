@@ -1,13 +1,7 @@
 import CardDeck from "../../components/CardDeck/CardDeck";
 import './MyDecks.css'
-<<<<<<< Updated upstream
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-=======
-import Footer from "../../components/Footer";
-import Header from "../../components/Header";
-
->>>>>>> Stashed changes
 const MyDecks = () => {
 
 
@@ -68,7 +62,6 @@ const MyDecks = () => {
                 <Header />
             </header>
 
-<<<<<<< Updated upstream
             <section className="my-decks-grid">
                 {decksData.map((deck) => (
                     <CardDeck
@@ -84,25 +77,6 @@ const MyDecks = () => {
                 ))}
             </section>
 
-=======
-            <main>
-                <section className="my-decks-grid">
-                    {decksData.map((deck) => (
-                        <CardDeck
-                        key={deck.id}
-                        id={deck.id}
-                        title={deck.title}
-                        imgUrl={deck.imgUrl}
-                        imgAlt={deck.imgAlt}
-                        onEdit={handleEditDeck}
-                        onView={handleViewDeck}
-                        onDelete={handleDeleteDeck}
-                        />
-                    ))}
-                </section>
-            </main>
-            
->>>>>>> Stashed changes
             <footer>
                 <Footer />
             </footer>
