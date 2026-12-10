@@ -1,0 +1,25 @@
+.my-decks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px;
+  justify-items: center;
+}
+
+@media (max-width: 768px) {
+  .my-decks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .my-decks-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+}

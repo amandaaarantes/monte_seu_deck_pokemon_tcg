@@ -1,5 +1,7 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import MyDecks from "./MyDecks/MyDecks";
 
 function LandingPage() {
   return (
@@ -9,6 +11,10 @@ function LandingPage() {
       </header>
 
       <main style={{ flex: 1 }}>
+        <Routes>
+            <Route path="/" element={<div>Página Inicial</div>} />
+            <Route path="/meus-decks" element={<MyDecks />} />
+          </Routes>
         {/* Conteúdo da página */}
       </main>
 

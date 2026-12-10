@@ -24,7 +24,7 @@ const Header = () => {
         { nome: "Monte Seu Deck", path: "/" },
         { nome: "Cartas", path: "/" },
         { nome: "Deck Sugeridos", path: "/" },
-        { nome: "Meus Decks", path: "/" },
+        { nome: "Meus Decks", path: "/meus-decks" },
     ];
 
     const styleHeader = {
