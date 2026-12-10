@@ -13,6 +13,10 @@ function LandingPage() {
       </header>
 
       <main style={{ flex: 1 }}>
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
         {/* Conteúdo da página */}
         <HeroSection></HeroSection>
       </main>
