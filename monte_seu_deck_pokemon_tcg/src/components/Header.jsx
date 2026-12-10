@@ -20,12 +20,12 @@ const Header = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const barra = [
-    { nome: "Monte Seu Deck", path: "/" },
-    { nome: "Cartas", path: "/" },
-    { nome: "Deck Sugeridos", path: "/" },
-    { nome: "Meus Decks", path: "/" },
-  ];
+    const barra = [
+        { nome: "Monte Seu Deck", path: "/" },
+        { nome: "Cartas", path: "/" },
+        { nome: "Deck Sugeridos", path: "/" },
+        { nome: "Meus Decks", path: "/meus-decks" },
+    ];
 
   const styleHeader = {
     nav: {
