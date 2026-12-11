@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import authRotas from "./rotas/authRotas.js";
 
 // Cria o servidor
 const app = express();
@@ -17,6 +18,9 @@ app.use(express.json());
 app.get("/api/status", (req, res) => {
   res.json({ mensagem: "Servidor do Monte Seu Deck funcionando" });
 });
+
+// Rotas de cadastro e login (ficam em /api/cadastro, /api/login...)
+app.use("/api", authRotas);
 
 // Liga o servidor
 app.listen(PORTA, () => {
