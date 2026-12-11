@@ -1,0 +1,24 @@
+import express from "express";
+import cors from "cors";
+
+// Cria o servidor
+const app = express();
+
+// Porta onde o servidor vai "escutar" os pedidos
+const PORTA = 3000;
+
+// Deixa o front-end (que roda em outra porta - 5173) conversar com o back-end
+app.use(cors());
+
+// Faz o servidor entender dados em JSON que chegam nos pedidos
+app.use(express.json());
+
+// Rota de teste: serve só para conferir se o servidor está funcionando
+app.get("/api/status", (req, res) => {
+  res.json({ mensagem: "Servidor do Monte Seu Deck funcionando" });
+});
+
+// Liga o servidor
+app.listen(PORTA, () => {
+  console.log(`Servidor rodando em http://localhost:${PORTA}`);
+});
