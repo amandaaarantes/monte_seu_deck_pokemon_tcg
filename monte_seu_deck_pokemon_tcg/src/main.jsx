@@ -7,6 +7,7 @@ import Login from './app/Login'
 import Cadastro from './app/Cadastro'
 import MyDecks from './app/MyDecks/MyDecks'
 import Cards from './app/Cards/Cards'
+import BuildYourDeck from './app/BuildYourDeck/BuildYourDeck'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -17,6 +18,8 @@ createRoot(document.getElementById('root')).render(
         <Route path="/cadastro" element={<Cadastro />} />
         <Route path="/meus-decks" element={<MyDecks />} />
         <Route path="/cartas" element={<Cards/>} />
+
+        <Route path="/monte-seu-deck" element={<BuildYourDeck />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
