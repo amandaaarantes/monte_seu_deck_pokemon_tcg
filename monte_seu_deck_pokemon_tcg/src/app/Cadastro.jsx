@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import Header from "../components/Header";
+import Header from "../components/Header/Header";
 import FormularioCadastro from "../components/FormularioCadastro";
 import Footer from "../components/Footer";
 
