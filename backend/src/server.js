@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import authRotas from "./rotas/authRotas.js";
 import cartasRotas from "./rotas/cartasRotas.js";
+import decksSugeridosRotas from "./rotas/decksSugeridosRotas.js";
 
 // Cria o servidor
 const app = express();
@@ -25,6 +26,9 @@ app.use("/api", authRotas);
 
 // Rotas de cartas (ficam em /api/cartas e /api/cartas/:id)
 app.use("/api/cartas", cartasRotas);
+
+// Rotas de decks sugeridos (ficam em /api/decks-sugeridos e /api/decks-sugeridos/:id)
+app.use("/api/decks-sugeridos", decksSugeridosRotas);
 
 // Liga o servidor
 app.listen(PORTA, () => {
