@@ -7,10 +7,11 @@ import {
     FaEye,
     FaEyeSlash,
 } from "react-icons/fa";
-import CampoCadastro from "./CampoCadastro";
-import BotaoAuth from "./BotaoAuth";
+import CampoCadastro from "../Campo/Campo";
+import BotaoAuth from "../BotaoAuth/BotaoAuth";
+import "./FormularioCadastro.css";
 
-const FormularioCadastro = ({ isMobile = false }) => {
+const FormularioCadastro = () => {
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [mostrarConfirmarSenha, setMostrarConfirmarSenha] = useState(false);
 
@@ -32,17 +33,6 @@ const FormularioCadastro = ({ isMobile = false }) => {
 
     const handleSubmit = (evento) => {
         evento.preventDefault();
-    };
-
-    const botaoOlhoStyle = {
-        background: "none",
-        border: "none",
-        padding: 0,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: "#330659",
     };
 
     const campos = [
@@ -88,7 +78,7 @@ const FormularioCadastro = ({ isMobile = false }) => {
                 <button
                     type="button"
                     onClick={() => setMostrarSenha(!mostrarSenha)}
-                    style={botaoOlhoStyle}
+                    className="formulario-cadastro-botao-olho"
                     aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
                 >
                     {mostrarSenha ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
@@ -105,7 +95,7 @@ const FormularioCadastro = ({ isMobile = false }) => {
                 <button
                     type="button"
                     onClick={() => setMostrarConfirmarSenha(!mostrarConfirmarSenha)}
-                    style={botaoOlhoStyle}
+                    className="formulario-cadastro-botao-olho"
                     aria-label={
                         mostrarConfirmarSenha
                             ? "Ocultar confirmação de senha"
@@ -118,42 +108,9 @@ const FormularioCadastro = ({ isMobile = false }) => {
         },
     ];
 
-    const styleForm = {
-        card: {
-            width: "100%",
-            maxWidth: "420px",
-            backgroundColor: "#D61E92",
-            borderRadius: isMobile ? "22px" : "28px",
-            padding: isMobile ? "28px 20px" : "34px 32px",
-            boxSizing: "border-box",
-            boxShadow: "0 10px 26px rgba(0, 0, 0, 0.35)",
-            fontFamily: "'Montserrat', sans-serif",
-        },
-        form: {
-            display: "flex",
-            flexDirection: "column",
-            gap: isMobile ? "14px" : "16px",
-        },
-        areaBotao: {
-            marginTop: isMobile ? "10px" : "14px",
-            display: "flex",
-            justifyContent: "center",
-        },
-    };
-
     return (
-        <div style={styleForm.card}>
-            <style>{`
-                .cadastro-input::placeholder {
-                    color: #1C3B55;
-                    font-style: italic;
-                    font-family: 'Montserrat', sans-serif;
-                    font-weight: 500;
-                    opacity: 1;
-                }
-            `}</style>
-
-            <form style={styleForm.form} onSubmit={handleSubmit} noValidate>
+        <div className="formulario-cadastro-card">
+            <form className="formulario-cadastro-form" onSubmit={handleSubmit} noValidate>
                 {campos.map((campo) => (
                     <CampoCadastro
                         key={campo.id}
@@ -164,12 +121,11 @@ const FormularioCadastro = ({ isMobile = false }) => {
                         value={formData[campo.name]}
                         onChange={handleChange(campo.name)}
                         icone={campo.icone}
-                        isMobile={isMobile}
                     />
                 ))}
 
-                <div style={styleForm.areaBotao}>
-                    <BotaoAuth label="Cadastrar" type="submit" isMobile={isMobile} />
+                <div className="formulario-cadastro-area-botao">
+                    <BotaoAuth label="Cadastrar" type="submit" />
                 </div>
             </form>
         </div>

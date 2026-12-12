@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import LandingPage from './app/LandingPage'
 import Login from './app/Login'
-import Cadastro from './app/Cadastro'
+import Cadastro from './app/Cadastro/Cadastro'
 import MyDecks from './app/MyDecks/MyDecks'
 import Cards from './app/Cards/Cards'
 import BuildYourDeck from './app/BuildYourDeck/BuildYourDeck'

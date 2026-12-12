@@ -1,0 +1,56 @@
+.formulario-cadastro-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: #D61E92;
+    border-radius: 28px;
+    padding: 34px 32px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    font-family: "Montserrat", sans-serif;
+}
+
+.formulario-cadastro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formulario-cadastro-area-botao {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.formulario-cadastro-botao-olho {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #330659;
+}
+
+.formulario-cadastro-card .cadastro-input::placeholder {
+    color: #1C3B55;
+    font-style: italic;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .formulario-cadastro-card {
+        border-radius: 22px;
+        padding: 28px 20px;
+    }
+
+    .formulario-cadastro-form {
+        gap: 14px;
+    }
+
+    .formulario-cadastro-area-botao {
+        margin-top: 10px;
+    }
+}
