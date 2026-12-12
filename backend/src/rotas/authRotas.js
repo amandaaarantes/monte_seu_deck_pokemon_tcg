@@ -6,6 +6,7 @@ import jwt from "jsonwebtoken";
 import { cadastroSchema, loginSchema } from "../validacoes/usuarioSchema.js";
 import { lerArquivo, salvarArquivo } from "../utils/arquivo.js";
 import { JWT_SEGREDO, JWT_VALIDADE } from "../config.js";
+import { verificarToken } from "../middlewares/autenticacao.js";
 
 const router = Router();
 
@@ -98,6 +99,12 @@ router.post("/login", async (req, res) => {
     token,
     usuario: { id: usuario.id, nome: usuario.nome, email: usuario.email },
   });
+});
+
+// GET /api/perfil → rota PRIVADA: só funciona com um token válido
+// O verificarToken roda antes e, se estiver tudo certo, preenche o req.usuario
+router.get("/perfil", verificarToken, (req, res) => {
+  res.json({ usuario: req.usuario });
 });
 
 export default router;
