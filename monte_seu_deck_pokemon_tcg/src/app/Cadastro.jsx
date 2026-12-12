@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Header from "../components/Header/Header";
 import FormularioCadastro from "../components/FormularioCadastro";
-import Footer from "../components/Footer";
+import Footer from "../components/Footer/Footer";
 
 const Cadastro = () => {
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);

@@ -2,7 +2,7 @@ import './Cards.css';
 import CardCard from '../../components/CardCard/CardCard';
 
 import Header from '../../components/Header/Header';
-import Footer from '../../components/Footer';
+import Footer from '../../components/Footer/Footer';
 
 import { useState } from 'react';
 

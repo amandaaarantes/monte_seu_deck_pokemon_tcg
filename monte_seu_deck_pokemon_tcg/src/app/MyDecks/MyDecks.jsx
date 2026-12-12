@@ -1,7 +1,7 @@
 import CardDeck from "../../components/CardDeck/CardDeck";
 import './MyDecks.css'
 import Header from "../../components/Header/Header";
-import Footer from "../../components/Footer";
+import Footer from "../../components/Footer/Footer";
 const MyDecks = () => {
 
 

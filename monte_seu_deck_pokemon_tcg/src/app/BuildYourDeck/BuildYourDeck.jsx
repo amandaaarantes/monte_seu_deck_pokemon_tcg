@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './BuildYourDeck.css';
 import Header from '../../components/Header/Header';
-import Footer from '../../components/Footer';
+import Footer from '../../components/Footer/Footer';
 import CardDeckCard from '../../components/CardDeckCard/CardDeckCard';
 
 const availableCards = [
