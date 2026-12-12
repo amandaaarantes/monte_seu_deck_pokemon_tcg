@@ -6,6 +6,18 @@ const MAPA_SUBTIPOS = {
   Básica: "Normal",
 };
 
+// Faz o pedido para a TCGdex. Se a conexão falhar (internet oscilou),
+// espera meio segundo e tenta mais uma vez antes de desistir
+async function pedirParaApi(url) {
+  try {
+    return await fetch(url);
+  } catch (erro) {
+    console.warn("TCGdex não respondeu, tentando de novo...", erro.cause?.code || erro.message);
+    await new Promise((resolver) => setTimeout(resolver, 500));
+    return await fetch(url);
+  }
+}
+
 // Busca uma lista de cartas na TCGdex aplicando filtros opcionais
 export async function buscarCartas({ nome, categoria, subtipo, pagina } = {}) {
   const parametros = new URLSearchParams();
@@ -38,7 +50,7 @@ export async function buscarCartas({ nome, categoria, subtipo, pagina } = {}) {
   }
 
   const url = `${URL_BASE}/cards?${parametros.toString()}`;
-  const resposta = await fetch(url);
+  const resposta = await pedirParaApi(url);
 
   // Se a API externa falhar, lança um erro para a rota devolver status 502
   if (!resposta.ok) {
@@ -60,7 +72,7 @@ export async function buscarCartas({ nome, categoria, subtipo, pagina } = {}) {
 // Busca os detalhes completos de uma única carta pelo ID
 export async function buscarCartaPorId(id) {
   const url = `${URL_BASE}/cards/${encodeURIComponent(id)}`;
-  const resposta = await fetch(url);
+  const resposta = await pedirParaApi(url);
 
   // Se a carta não existir na API, devolve null
   if (resposta.status === 404) {
