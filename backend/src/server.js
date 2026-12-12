@@ -3,6 +3,8 @@ import cors from "cors";
 import authRotas from "./rotas/authRotas.js";
 import cartasRotas from "./rotas/cartasRotas.js";
 import decksSugeridosRotas from "./rotas/decksSugeridosRotas.js";
+import decksRotas from "./rotas/decksRotas.js";
+import { verificarToken } from "./middlewares/autenticacao.js";
 
 // Cria o servidor
 const app = express();
@@ -25,7 +27,11 @@ app.get("/api/status", (req, res) => {
 app.use("/api", authRotas);
 
 // Rotas de cartas (ficam em /api/cartas e /api/cartas/:id)
-app.use("/api/cartas", cartasRotas);
+// O verificarToken no meio deixa essas rotas privadas (só com login)
+app.use("/api/cartas", verificarToken, cartasRotas);
+
+// Rotas do CRUD de decks (já são privadas lá dentro do decksRotas.js)
+app.use("/api/decks", decksRotas);
 
 // Rotas de decks sugeridos (ficam em /api/decks-sugeridos e /api/decks-sugeridos/:id)
 app.use("/api/decks-sugeridos", decksSugeridosRotas);
