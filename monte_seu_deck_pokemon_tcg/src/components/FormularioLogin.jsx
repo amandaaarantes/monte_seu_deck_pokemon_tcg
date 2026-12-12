@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { FaRegEnvelope, FaEye, FaEyeSlash } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import CampoCadastro from "./CampoCadastro";
-import BotaoAuth from "./BotaoAuth";
+import CampoCadastro from "./Campo/Campo";
+import BotaoAuth from "./BotaoAuth/BotaoAuth";
 import { Link } from "react-router-dom";
 
 const FormularioLogin = ({
