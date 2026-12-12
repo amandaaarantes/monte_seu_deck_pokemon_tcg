@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import './SuggestedDecks.css';
 import Header from '../../components/Header/Header';
-import Footer from '../../components/Footer';
+import Footer from '../../components/Footer/Footer';
 import CardSuggestedDeck from '../../components/CardSuggestedDeck/CardSuggestedDeck';
 
 const suggestedDecksList = [
