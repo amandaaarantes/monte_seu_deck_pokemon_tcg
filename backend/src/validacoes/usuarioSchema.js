@@ -31,3 +31,15 @@ export const cadastroSchema = z
     message: "As senhas não são iguais",
     path: ["confirmarSenha"],
   });
+
+// Regras de validação do login
+export const loginSchema = z.object({
+  email: z
+    .string({ error: "O email é obrigatório" })
+    .trim()
+    .min(1, "O email é obrigatório")
+    .email("Digite um email válido"),
+  senha: z
+    .string({ error: "A senha é obrigatória" })
+    .min(4, "A senha precisa ter no mínimo 4 caracteres"),
+});
