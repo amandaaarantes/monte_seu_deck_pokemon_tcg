@@ -1,7 +1,7 @@
 import './Cards.css';
 import CardCard from '../../components/CardCard/CardCard';
 
-import Header from '../../components/Header';
+import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer';
 
 import { useState } from 'react';
