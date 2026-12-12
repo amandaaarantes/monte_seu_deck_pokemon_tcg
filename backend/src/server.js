@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import authRotas from "./rotas/authRotas.js";
 import cartasRotas from "./rotas/cartasRotas.js";
+import decksSugeridosRotas from "./rotas/decksSugeridosRotas.js";
 import decksRotas from "./rotas/decksRotas.js";
 import { verificarToken } from "./middlewares/autenticacao.js";
 
@@ -31,6 +32,9 @@ app.use("/api/cartas", verificarToken, cartasRotas);
 
 // Rotas do CRUD de decks (já são privadas lá dentro do decksRotas.js)
 app.use("/api/decks", decksRotas);
+
+// Rotas de decks sugeridos (ficam em /api/decks-sugeridos e /api/decks-sugeridos/:id)
+app.use("/api/decks-sugeridos", decksSugeridosRotas);
 
 // Liga o servidor
 app.listen(PORTA, () => {

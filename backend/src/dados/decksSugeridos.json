@@ -1,0 +1,48 @@
+[
+  {
+    "id": "1",
+    "name": "Deck Dragapult ex",
+    "subtitle": "Campeonato Mundial de 2024",
+    "capa": "sv06-130",
+    "cartas": [
+      { "id": "sv06-130", "quantity": 3 },
+      { "id": "sv08.5-072", "quantity": 4 },
+      { "id": "sv08.5-071", "quantity": 4 },
+      { "id": "sv08.5-044", "quantity": 2 },
+      { "id": "sv06.5-038", "quantity": 1 },
+      { "id": "sv08.5-101", "quantity": 4 },
+      { "id": "sv06.5-061", "quantity": 3 },
+      { "id": "sv04.5-091", "quantity": 3 }
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Deck Alakazam Dudunsparce",
+    "subtitle": "Meta Competitivo 2026",
+    "capa": "me01-056",
+    "cartas": [
+      { "id": "me01-056", "quantity": 3 },
+      { "id": "me01-055", "quantity": 4 },
+      { "id": "me01-054", "quantity": 4 },
+      { "id": "sv08.5-080", "quantity": 3 },
+      { "id": "sv08.5-079", "quantity": 3 },
+      { "id": "me02-008", "quantity": 2 },
+      { "id": "sv06.5-038", "quantity": 1 },
+      { "id": "sv08.5-101", "quantity": 4 },
+      { "id": "sv04.5-089", "quantity": 3 }
+    ]
+  },
+  {
+    "id": "3",
+    "name": "Deck Crustle",
+    "subtitle": "Meta Competitivo 2026",
+    "capa": "sv04-007",
+    "cartas": [
+      { "id": "sv04-007", "quantity": 3 },
+      { "id": "sv04-006", "quantity": 3 },
+      { "id": "svp-055", "quantity": 4 },
+      { "id": "sv08.5-101", "quantity": 2 },
+      { "id": "sv04.5-091", "quantity": 1 }
+    ]
+  }
+]
