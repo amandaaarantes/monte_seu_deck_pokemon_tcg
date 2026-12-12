@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
-import LandingPage from './app/LandingPage'
+import LandingPage from './app/LandingPage/LandingPage'
 import Login from './app/Login/Login'
 import Cadastro from './app/Cadastro/Cadastro'
 import MyDecks from './app/MyDecks/MyDecks'
