@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import authRotas from "./rotas/authRotas.js";
+import cartasRotas from "./rotas/cartasRotas.js";
 
 // Cria o servidor
 const app = express();
@@ -21,6 +22,9 @@ app.get("/api/status", (req, res) => {
 
 // Rotas de cadastro e login (ficam em /api/cadastro, /api/login...)
 app.use("/api", authRotas);
+
+// Rotas de cartas (ficam em /api/cartas e /api/cartas/:id)
+app.use("/api/cartas", cartasRotas);
 
 // Liga o servidor
 app.listen(PORTA, () => {
