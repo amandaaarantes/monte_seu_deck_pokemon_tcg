@@ -10,6 +10,8 @@ const FormularioLogin = ({
   onSubmitLogin,
   onGoogleClick,
   onEsqueceuSenha,
+  erro = "",
+  carregando = false,
 }) => {
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
@@ -80,8 +82,27 @@ const FormularioLogin = ({
           />
         ))}
 
+        {erro && (
+          <div
+            style={{
+              backgroundColor: "#330659",
+              color: "#FFFFFF",
+              padding: "10px 14px",
+              borderRadius: "10px",
+              fontSize: "13px",
+              fontWeight: 600,
+              textAlign: "center",
+            }}
+          >
+            {erro}
+          </div>
+        )}
+
         <div className="formulario-login-area-botao">
-          <BotaoAuth label="Login" type="submit" />
+          <BotaoAuth
+            label={carregando ? "Entrando..." : "Login"}
+            type="submit"
+          />
         </div>
 
         <div className="formulario-login-area-google">

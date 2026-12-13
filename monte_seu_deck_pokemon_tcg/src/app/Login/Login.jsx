@@ -1,9 +1,35 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import FormularioLogin from "../../components/FormularioLogin/FormularioLogin";
 import Footer from "../../components/Footer/Footer";
+import { requisicaoApi, salvarSessao } from "../../services/api";
 import "./Login.css";
 
 const Login = () => {
+    const navigate = useNavigate();
+    const [erro, setErro] = useState("");
+    const [carregando, setCarregando] = useState(false);
+
+    const handleLogin = async (dadosForm) => {
+        setErro("");
+        setCarregando(true);
+
+        try {
+            const resposta = await requisicaoApi("/login", {
+                method: "POST",
+                body: JSON.stringify(dadosForm),
+            });
+
+            salvarSessao(resposta.token, resposta.usuario);
+            navigate("/meus-decks");
+        } catch (err) {
+            setErro(err.message);
+        } finally {
+            setCarregando(false);
+        }
+    };
+
     return (
         <div className="login-pagina">
             <header>
@@ -12,10 +38,11 @@ const Login = () => {
 
             <main className="login-main">
                 <FormularioLogin
-                    onSubmitLogin={(dados) => console.log("Login:", dados)}
-                    onGoogleClick={() => console.log("Login com Google")}
-                    onEsqueceuSenha={() => console.log("Recuperar senha")}
-                    onCriarConta={() => console.log("Ir para Cadastro")}
+                    onSubmitLogin={handleLogin}
+                    onGoogleClick={() => alert("Login com Google ainda não implementado.")}
+                    onEsqueceuSenha={() => alert("Entre em contato com o suporte para redefinir sua senha.")}
+                    erro={erro}
+                    carregando={carregando}
                 />
             </main>
 
