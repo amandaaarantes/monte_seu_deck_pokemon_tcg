@@ -1,0 +1,99 @@
+import { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import Header from '../../components/Header/Header';
+import Footer from '../../components/Footer/Footer';
+import { requisicaoApi } from '../../services/api';
+import './ViewDeck.css';
+
+const ViewDeck = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [deck, setDeck] = useState(null);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState('');
+
+  useEffect(() => {
+    const carregarDetalhes = async () => {
+      try {
+        const dados = await requisicaoApi(`/decks-sugeridos/${id}`);
+        setDeck(dados);
+      } catch (err) {
+        setErro(err.message);
+      } finally {
+        setCarregando(false);
+      }
+    };
+
+    carregarDetalhes();
+  }, [id]);
+
+  const totalCartas = deck
+    ? deck.cards.reduce((soma, carta) => soma + carta.quantity, 0)
+    : 0;
+
+  return (
+    <div>
+      <header>
+        <Header />
+      </header>
+
+      <main className="view-deck-container">
+        <div className="view-deck-content">
+          <div className="view-deck-top">
+            <button
+              type="button"
+              className="view-deck-voltar"
+              onClick={() => navigate('/decks-sugeridos')}
+            >
+              ← Voltar para Decks Sugeridos
+            </button>
+          </div>
+
+          {carregando && <p>Carregando cartas do deck...</p>}
+          {erro && <p style={{ color: '#ff6b9d' }}>{erro}</p>}
+
+          {!carregando && !erro && deck && (
+            <>
+              <div className="view-deck-header-card">
+                {deck.imgUrl && (
+                  <img
+                    src={deck.imgUrl}
+                    alt={deck.name}
+                    className="view-deck-cover"
+                  />
+                )}
+                <div className="view-deck-info">
+                  <h1>{deck.name}</h1>
+                  <p className="view-deck-subtitle">{deck.subtitle}</p>
+                  <span className="view-deck-badge">
+                    {totalCartas} cartas na lista
+                  </span>
+                </div>
+              </div>
+
+              <div className="view-deck-cards-grid">
+                {deck.cards.map((carta) => (
+                  <div key={carta.id} className="view-deck-card-item">
+                    <span className="view-deck-card-qty">
+                      {carta.quantity}x
+                    </span>
+                    {carta.imgUrl && (
+                      <img src={carta.imgUrl} alt={carta.name} />
+                    )}
+                    <p className="view-deck-card-name">{carta.name}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </main>
+
+      <footer>
+        <Footer />
+      </footer>
+    </div>
+  );
+};
+
+export default ViewDeck;

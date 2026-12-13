@@ -1,32 +1,31 @@
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './SuggestedDecks.css';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
 import CardSuggestedDeck from '../../components/CardSuggestedDeck/CardSuggestedDeck';
-
-const suggestedDecksList = [
-  {
-    id: "1",
-    name: "Deck Dragapult ex",
-    subtitle: "Campeonato mundial de 2026",
-    imgUrl: "https://images.pokemontcg.io/sv6/130.png",
-  },
-  {
-    id: "2",
-    name: "Deck Dragapult ex",
-    subtitle: "Campeonato mundial de 2025",
-    imgUrl: "https://images.pokemontcg.io/sv6/130.png",
-  },
-  {
-    id: "3",
-    name: "Deck Dragapult ex",
-    subtitle: "Campeonato mundial de 2024",
-    imgUrl: "https://images.pokemontcg.io/sv6/130.png",
-  },
-];
+import { requisicaoApi } from '../../services/api';
 
 const SuggestedDecks = () => {
   const navigate = useNavigate();
+  const [decks, setDecks] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState('');
+
+  useEffect(() => {
+    const carregarDecks = async () => {
+      try {
+        const dados = await requisicaoApi('/decks-sugeridos');
+        setDecks(dados);
+      } catch (err) {
+        setErro(err.message);
+      } finally {
+        setCarregando(false);
+      }
+    };
+
+    carregarDecks();
+  }, []);
 
   const handleViewDeck = (id) => {
     navigate(`/deck/${id}`);
@@ -44,15 +43,29 @@ const SuggestedDecks = () => {
             Confira os Decks mais bem colocados dos campeonatos:
           </h1>
 
-          <div className="suggested-decks-grid">
-            {suggestedDecksList.map((deck) => (
-              <CardSuggestedDeck
-                key={deck.id}
-                {...deck}
-                onView={handleViewDeck}
-              />
-            ))}
-          </div>
+          {carregando && (
+            <p style={{ color: '#FFFFFF', textAlign: 'center' }}>
+              Carregando decks sugeridos...
+            </p>
+          )}
+
+          {erro && (
+            <p style={{ color: '#ff6b9d', textAlign: 'center' }}>
+              {erro}
+            </p>
+          )}
+
+          {!carregando && !erro && (
+            <div className="suggested-decks-grid">
+              {decks.map((deck) => (
+                <CardSuggestedDeck
+                  key={deck.id}
+                  {...deck}
+                  onView={handleViewDeck}
+                />
+              ))}
+            </div>
+          )}
         </section>
       </main>
 
