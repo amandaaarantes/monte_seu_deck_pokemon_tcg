@@ -11,8 +11,9 @@
   max-width: 100%;
   aspect-ratio: 63 / 88;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   display: block;
+  box-shadow: 0 0.25rem 0.625rem rgba(0, 0, 0, 0.45);
 }
 
 .build-your-deck-btns {
@@ -20,31 +21,45 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: -11px;
-  padding: 0 4px;
+  margin-top: -1.0625rem;
+  padding: 0 0.25rem;
   box-sizing: border-box;
 }
 
 .build-your-deck-btn {
-  width: 22px;
-  height: 22px;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 50%;
   border: none;
   background-color: #9ec5f8;
-  color: #1b1b2f;
+  color: var(--bg-dark);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1.25rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   cursor: pointer;
+  box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.3);
+  transition: filter 0.15s ease;
+}
+
+.build-your-deck-btn:hover {
+  filter: brightness(1.08);
 }
 
 .card-qty {
-  color: #ffffff;
-  font-size: 0.95rem;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 50%;
+  background-color: #c39ef8;
+  color: #1b1b2f;
+  font-size: 1rem;
   font-weight: 700;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.3);
 }
