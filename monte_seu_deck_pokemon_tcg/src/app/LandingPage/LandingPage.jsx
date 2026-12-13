@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import Header from "../../components/Header/Header.jsx";
 import Footer from "../../components/Footer/Footer.jsx";
-import imgFundo from "../../assets/imgFundo.png";
+import cartasEsquerda from "../../assets/cartas-2-landing-page.png";
+import cartasDireita from "../../assets/cartas-1-landing-page.png";
 import "./LandingPage.css";
 
 function LandingPage() {
@@ -14,9 +15,15 @@ function LandingPage() {
       <main className="landing-main">
         <section
           className="landing-hero"
-          style={{ "--hero-bg-url": `url(${imgFundo})` }}
           aria-label="Destaque de montagem de baralho"
         >
+          <img
+            src={cartasEsquerda}
+            alt=""
+            aria-hidden="true"
+            className="landing-hero-cartas landing-hero-cartas-esquerda"
+          />
+
           <div className="landing-hero-conteudo">
             <h1 className="landing-hero-titulo">
               Da coleção à vitória: construa o baralho imbatível!
@@ -26,6 +33,13 @@ function LandingPage() {
               Montar Deck
             </Link>
           </div>
+
+          <img
+            src={cartasDireita}
+            alt=""
+            aria-hidden="true"
+            className="landing-hero-cartas landing-hero-cartas-direita"
+          />
         </section>
       </main>
 

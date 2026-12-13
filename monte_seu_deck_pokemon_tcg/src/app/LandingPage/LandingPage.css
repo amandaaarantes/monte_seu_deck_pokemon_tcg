@@ -3,7 +3,7 @@
     flex-direction: column;
     min-height: 100vh;
     width: 100%;
-    font-family: "Montserrat", sans-serif;
+    margin: 0;
 }
 
 .landing-main {
@@ -16,57 +16,70 @@
     position: relative;
     width: 100%;
     flex: 1;
-    min-height: 420px;
-    background-image: var(--hero-bg-url);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    min-height: 26.25rem;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    padding: 40px 24px;
+    padding: 2.5rem 1.5rem;
     box-sizing: border-box;
+}
+
+.landing-hero-cartas {
+    position: absolute;
+    z-index: 1;
+    width: clamp(16rem, 36vw, 40rem);
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+.landing-hero-cartas-esquerda {
+    top: clamp(-1rem, 1vw, 0.75rem);
+    left: clamp(-10rem, -9vw, -4rem);
+}
+
+.landing-hero-cartas-direita {
+    bottom: clamp(-2rem, -1.5vw, -1.25rem);
+    right: clamp(-10rem, -9vw, -4rem);
 }
 
 .landing-hero-conteudo {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 480px;
+    max-width: clamp(19rem, 48vw, 42rem);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 20px;
+    gap: 1.25rem;
 }
 
 .landing-hero-titulo {
     margin: 0;
-    color: #330659;
-    font-family: "Montserrat", sans-serif;
+    color: var(--pink);
     font-weight: 900;
-    font-size: 30px;
+    font-size: clamp(1.35rem, 2.6vw, 2.25rem);
     line-height: 1.25;
     letter-spacing: -0.01em;
-    text-shadow: 0 1px 12px rgba(255, 255, 255, 0.45);
+    text-shadow: 0 0.0625rem 0.75rem rgba(0, 0, 0, 0.45);
 }
 
 .landing-hero-botao {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #D61E92;
-    color: #330659;
+    background-color: var(--pink);
+    color: var(--purple);
     text-decoration: none;
-    font-family: "Montserrat", sans-serif;
     font-weight: 800;
-    font-size: 22px;
+    font-size: clamp(1rem, 1.5vw, 1.375rem);
     line-height: 1.15;
-    padding: 12px 32px;
-    border-radius: 24px;
-    box-shadow: 0 6px 16px rgba(45, 0, 82, 0.3);
+    padding: 0.75rem 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 0.375rem 1rem rgba(45, 0, 82, 0.3);
     cursor: pointer;
 }
 
@@ -74,23 +87,32 @@
     filter: brightness(1.05);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
     .landing-hero {
-        min-height: 340px;
-        padding: 32px 16px;
+        min-height: 21.25rem;
+        padding: 2rem 1rem;
+    }
+
+    .landing-hero-cartas {
+        width: 12.5rem;
+        opacity: 0.55;
+    }
+
+    .landing-hero-cartas-esquerda {
+        top: -0.5rem;
+        left: -4rem;
+    }
+
+    .landing-hero-cartas-direita {
+        bottom: -1rem;
+        right: -4rem;
     }
 
     .landing-hero-conteudo {
-        max-width: 300px;
-        gap: 16px;
-    }
-
-    .landing-hero-titulo {
-        font-size: 20px;
+        gap: 1rem;
     }
 
     .landing-hero-botao {
-        font-size: 16px;
-        padding: 10px 24px;
+        padding: 0.625rem 1.5rem;
     }
 }
