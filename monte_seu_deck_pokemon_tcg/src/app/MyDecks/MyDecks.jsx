@@ -59,71 +59,56 @@ const MyDecks = () => {
         <Header />
       </header>
 
-      <main style={{ minHeight: "calc(100vh - 160px)", padding: "24px" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "flex-end",
-            maxWidth: "1200px",
-            margin: "0 auto 16px",
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => navigate("/monte-seu-deck")}
-            style={{
-              backgroundColor: "#d61e92",
-              color: "#FFFFFF",
-              border: "none",
-              borderRadius: "10px",
-              padding: "10px 20px",
-              fontWeight: 700,
-              cursor: "pointer",
-            }}
-          >
-            + Novo Deck
-          </button>
-        </div>
-
-        {carregando && (
-          <p style={{ color: "#FFFFFF", textAlign: "center" }}>
-            Carregando seus decks...
-          </p>
-        )}
-
-        {erro && (
-          <div style={{ textAlign: "center", color: "#ff6b9d" }}>
-            <p>{erro}</p>
-            {!obterToken() && (
-              <Link to="/login" style={{ color: "#FFFFFF", fontWeight: 700 }}>
-                Ir para o Login
-              </Link>
-            )}
+      <main className="my-decks-main">
+        <div className="my-decks-container">
+          <div className="my-decks-top">
+            <button
+              type="button"
+              className="btn-novo-deck"
+              onClick={() => navigate("/monte-seu-deck")}
+            >
+              + Novo Deck
+            </button>
           </div>
-        )}
 
-        {!carregando && !erro && decks.length === 0 && (
-          <p style={{ color: "#FFFFFF", textAlign: "center" }}>
-            Você ainda não possui decks salvos. Clique em "+ Novo Deck" para começar!
-          </p>
-        )}
+          {carregando && (
+            <p className="my-decks-mensagem">Carregando seus decks...</p>
+          )}
 
-        {!carregando && !erro && decks.length > 0 && (
-          <section className="my-decks-grid">
-            {decks.map((deck) => (
-              <CardDeck
-                key={deck.id}
-                id={deck.id}
-                title={deck.name}
-                imgUrl={deck.imgUrl || "https://images.pokemontcg.io/sv6/130.png"}
-                imgAlt={deck.name}
-                onEdit={handleEditDeck}
-                onView={handleViewDeck}
-                onDelete={handleDeleteDeck}
-              />
-            ))}
-          </section>
-        )}
+          {erro && (
+            <div className="my-decks-erro">
+              <p>{erro}</p>
+              {!obterToken() && (
+                <Link to="/login" className="my-decks-login-link">
+                  Ir para o Login
+                </Link>
+              )}
+            </div>
+          )}
+
+          {!carregando && !erro && decks.length === 0 && (
+            <p className="my-decks-mensagem">
+              Você ainda não possui decks salvos. Clique em "+ Novo Deck" para começar!
+            </p>
+          )}
+
+          {!carregando && !erro && decks.length > 0 && (
+            <section className="my-decks-grid">
+              {decks.map((deck) => (
+                <CardDeck
+                  key={deck.id}
+                  id={deck.id}
+                  title={deck.name}
+                  imgUrl={deck.imgUrl || "https://images.pokemontcg.io/sv6/130.png"}
+                  imgAlt={deck.name}
+                  onEdit={handleEditDeck}
+                  onView={handleViewDeck}
+                  onDelete={handleDeleteDeck}
+                />
+              ))}
+            </section>
+          )}
+        </div>
       </main>
 
       <footer>
