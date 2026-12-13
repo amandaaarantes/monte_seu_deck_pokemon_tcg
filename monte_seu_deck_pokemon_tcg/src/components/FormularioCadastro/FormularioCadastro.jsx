@@ -11,7 +11,11 @@ import CampoCadastro from "../Campo/Campo";
 import BotaoAuth from "../BotaoAuth/BotaoAuth";
 import "./FormularioCadastro.css";
 
-const FormularioCadastro = () => {
+const FormularioCadastro = ({
+    onSubmitCadastro,
+    erro = "",
+    carregando = false,
+}) => {
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [mostrarConfirmarSenha, setMostrarConfirmarSenha] = useState(false);
 
@@ -33,6 +37,9 @@ const FormularioCadastro = () => {
 
     const handleSubmit = (evento) => {
         evento.preventDefault();
+        if (onSubmitCadastro) {
+            onSubmitCadastro(formData);
+        }
     };
 
     const campos = [
@@ -124,8 +131,27 @@ const FormularioCadastro = () => {
                     />
                 ))}
 
+                {erro && (
+                    <div
+                        style={{
+                            backgroundColor: "#330659",
+                            color: "#FFFFFF",
+                            padding: "10px 14px",
+                            borderRadius: "10px",
+                            fontSize: "13px",
+                            fontWeight: 600,
+                            textAlign: "center",
+                        }}
+                    >
+                        {erro}
+                    </div>
+                )}
+
                 <div className="formulario-cadastro-area-botao">
-                    <BotaoAuth label="Cadastrar" type="submit" />
+                    <BotaoAuth
+                        label={carregando ? "Cadastrando..." : "Cadastrar"}
+                        type="submit"
+                    />
                 </div>
             </form>
         </div>
