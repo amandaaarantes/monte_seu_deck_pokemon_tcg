@@ -1,0 +1,122 @@
+.view-deck-container {
+  min-height: calc(100vh - 160px);
+  background-color: #1f1f1f;
+  padding: 32px 24px 48px;
+  font-family: 'Montserrat', sans-serif;
+  color: #ffffff;
+}
+
+.view-deck-content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.view-deck-top {
+  margin-bottom: 24px;
+}
+
+.view-deck-voltar {
+  background-color: #d61e92;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.view-deck-voltar:hover {
+  opacity: 0.9;
+}
+
+.view-deck-header-card {
+  background-color: #d61e92;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.view-deck-cover {
+  width: 130px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.view-deck-info h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.view-deck-subtitle {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #330659;
+}
+
+.view-deck-badge {
+  display: inline-block;
+  background-color: #330659;
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.view-deck-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+
+.view-deck-card-item {
+  background-color: #2b2b2b;
+  border: 2px solid #d61e92;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.view-deck-card-item img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.view-deck-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.view-deck-card-qty {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #d61e92;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 600px) {
+  .view-deck-header-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
