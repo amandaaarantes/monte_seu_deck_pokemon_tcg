@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
 import { requisicaoApi } from '../../services/api';
@@ -7,7 +7,10 @@ import './ViewDeck.css';
 
 const ViewDeck = () => {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const ehMeuDeck = searchParams.get('tipo') === 'meu';
+
   const [deck, setDeck] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
@@ -15,7 +18,8 @@ const ViewDeck = () => {
   useEffect(() => {
     const carregarDetalhes = async () => {
       try {
-        const dados = await requisicaoApi(`/decks-sugeridos/${id}`);
+        const rota = ehMeuDeck ? `/decks/${id}` : `/decks-sugeridos/${id}`;
+        const dados = await requisicaoApi(rota);
         setDeck(dados);
       } catch (err) {
         setErro(err.message);
@@ -25,7 +29,7 @@ const ViewDeck = () => {
     };
 
     carregarDetalhes();
-  }, [id]);
+  }, [id, ehMeuDeck]);
 
   const totalCartas = deck
     ? deck.cards.reduce((soma, carta) => soma + carta.quantity, 0)
@@ -43,9 +47,9 @@ const ViewDeck = () => {
             <button
               type="button"
               className="view-deck-voltar"
-              onClick={() => navigate('/decks-sugeridos')}
+              onClick={() => navigate(ehMeuDeck ? '/meus-decks' : '/decks-sugeridos')}
             >
-              ← Voltar para Decks Sugeridos
+              {ehMeuDeck ? '← Voltar para Meus Decks' : '← Voltar para Decks Sugeridos'}
             </button>
           </div>
 
@@ -64,7 +68,9 @@ const ViewDeck = () => {
                 )}
                 <div className="view-deck-info">
                   <h1>{deck.name}</h1>
-                  <p className="view-deck-subtitle">{deck.subtitle}</p>
+                  {deck.subtitle && (
+                    <p className="view-deck-subtitle">{deck.subtitle}</p>
+                  )}
                   <span className="view-deck-badge">
                     {totalCartas} cartas na lista
                   </span>
