@@ -1,5 +1,4 @@
 # monte_seu_deck_pokemon_tcg
-trabalho programação web
 
 ## Back-end
 API REST responsável pela autenticação de usuários, consulta e filtragem de cartas via API externa (TCGdex), listagem de decks sugeridos e gerenciamento (CRUD) dos decks personalizados de cada usuário.
