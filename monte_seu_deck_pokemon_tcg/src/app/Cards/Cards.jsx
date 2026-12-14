@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import './Cards.css';
 import CardCard from '../../components/CardCard/CardCard';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
-import { requisicaoApi, obterToken } from '../../services/api';
+import { requisicaoApi } from '../../services/api';
 
 const Cards = () => {
   const [searchText, setSearchText] = useState("");
@@ -33,12 +32,6 @@ const Cards = () => {
   ];
 
   useEffect(() => {
-    if (!obterToken()) {
-      setErro("Você precisa estar logado para consultar as cartas.");
-      setCarregando(false);
-      return;
-    }
-
     const timer = setTimeout(async () => {
       setCarregando(true);
       setErro("");
@@ -140,11 +133,6 @@ const Cards = () => {
           {erro && (
             <div style={{ textAlign: "center", marginTop: "24px", color: "#ff6b9d" }}>
               <p>{erro}</p>
-              {!obterToken() && (
-                <Link to="/login" style={{ color: "#FFFFFF", fontWeight: 700 }}>
-                  Ir para o Login
-                </Link>
-              )}
             </div>
           )}
 

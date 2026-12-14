@@ -4,7 +4,7 @@ import './BuildYourDeck.css';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
 import CardDeckCard from '../../components/CardDeckCard/CardDeckCard';
-import { requisicaoApi, obterToken } from '../../services/api';
+import { requisicaoApi } from '../../services/api';
 
 const BuildYourDeck = () => {
   const navigate = useNavigate();
@@ -20,14 +20,7 @@ const BuildYourDeck = () => {
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
-    if (!obterToken()) {
-      alert("Você precisa estar logado para montar um deck.");
-      navigate("/login");
-    }
-  }, [navigate]);
-
-  useEffect(() => {
-    if (!deckId || !obterToken()) return;
+    if (!deckId) return;
 
     const carregarDeckEdicao = async () => {
       try {
@@ -44,8 +37,6 @@ const BuildYourDeck = () => {
   }, [deckId, navigate]);
 
   useEffect(() => {
-    if (!obterToken()) return;
-
     const timer = setTimeout(async () => {
       setCarregandoCartas(true);
       try {
