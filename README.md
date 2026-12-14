@@ -103,6 +103,6 @@ monte_seu_deck_pokemon_tcg/
 - **MyDecks e BuildYourDeck (CRUD completo):** Criação, leitura, atualização e remoção de decks personalizados do usuário, aplicando as regras de até 60 cartas por deck e no máximo 4 cópias de cada carta (exceto Energia Básica).
 
 ### Integrantes
-- Karol Luiza Paiva Silva — https://github.com/]([https://github.com/](https://github.com/karolluiza06)
-- Amanda de Almeida Arantes — https://github.com/amandaaarantes](https://github.com/amandaaarantes)
-- Rafaella Gonzales — https://github.com/]([https://github.com/](https://github.com/Rafagfolch)
+- Karol Luiza Paiva Silva — https://github.com/karolluiza06
+- Amanda de Almeida Arantes — https://github.com/amandaaarantes
+- Rafaella Gonzales — https://github.com/Rafagfolch
