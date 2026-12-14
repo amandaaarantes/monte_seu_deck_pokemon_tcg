@@ -44,9 +44,9 @@ const BuildYourDeck = () => {
         if (searchText.trim()) params.append("nome", searchText.trim());
         params.append("pagina", "1");
 
+        // O back-end responde { cartas: [...], temMais: true/false }
         const dados = await requisicaoApi(`/cartas?${params.toString()}`);
-        const lista = Array.isArray(dados) ? dados : dados.cartas || [];
-        setAvailableCards(lista);
+        setAvailableCards(dados.cartas);
       } catch (err) {
         console.error(err.message);
         setAvailableCards([]);

@@ -10,6 +10,9 @@ const Cards = () => {
   const [activeFilter, setActiveFilter] = useState({ category: "", subtype: "" });
   const [cards, setCards] = useState([]);
   const [pagina, setPagina] = useState(1);
+  // O back-end avisa se existe uma próxima página (para desativar o botão "Próxima" na última)
+  const [temMais, setTemMais] = useState(false);
+  const [totalPaginas, setTotalPaginas] = useState(1);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
@@ -43,12 +46,16 @@ const Cards = () => {
         if (activeFilter.subtype) params.append("subtipo", activeFilter.subtype);
         params.append("pagina", String(pagina));
 
+        // O back-end responde { cartas: [...], temMais: true/false, totalPaginas: 10 }
         const dados = await requisicaoApi(`/cartas?${params.toString()}`);
-        const lista = Array.isArray(dados) ? dados : dados.cartas || [];
-        setCards(lista);
+        setCards(dados.cartas);
+        setTemMais(dados.temMais);
+        setTotalPaginas(dados.totalPaginas);
       } catch (err) {
         setErro(err.message);
         setCards([]);
+        setTemMais(false);
+        setTotalPaginas(1);
       } finally {
         setCarregando(false);
       }
@@ -56,6 +63,12 @@ const Cards = () => {
 
     return () => clearTimeout(timer);
   }, [searchText, activeFilter, pagina]);
+
+  // Troca de página e volta para o topo da tela, onde começam as cartas
+  const mudarPagina = (novaPagina) => {
+    setPagina(novaPagina);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const handleSearchChange = (event) => {
     setSearchText(event.target.value);
@@ -124,84 +137,59 @@ const Cards = () => {
             })}
           </div>
 
-          {carregando && (
-            <p style={{ color: "#FFFFFF", textAlign: "center", marginTop: "24px" }}>
-              Buscando cartas...
-            </p>
+          {carregando && <p className="cards-mensagem">Buscando cartas...</p>}
+
+          {erro && <p className="cards-mensagem cards-erro">{erro}</p>}
+
+          {/* Nenhuma carta na página 1: a busca/filtro não encontrou nada */}
+          {!carregando && !erro && cards.length === 0 && pagina === 1 && (
+            <p className="cards-mensagem">Nenhuma carta encontrada com esses filtros.</p>
           )}
 
-          {erro && (
-            <div style={{ textAlign: "center", marginTop: "24px", color: "#ff6b9d" }}>
-              <p>{erro}</p>
-            </div>
-          )}
-
-          {!carregando && !erro && cards.length === 0 && (
-            <p style={{ color: "#FFFFFF", textAlign: "center", marginTop: "24px" }}>
-              Nenhuma carta encontrada com esses filtros.
-            </p>
+          {/* Nenhuma carta numa página depois da 1: chegou ao fim da lista */}
+          {!carregando && !erro && cards.length === 0 && pagina > 1 && (
+            <p className="cards-mensagem">Não há mais cartas. Volte para a página anterior.</p>
           )}
 
           {!carregando && !erro && cards.length > 0 && (
-            <>
-              <section className="cards-grid">
-                {cards.map((card) => (
-                  <CardCard
-                    key={card.id}
-                    id={card.id}
-                    name={card.name}
-                    imgUrl={card.imgUrl}
-                  />
-                ))}
-              </section>
+            <section className="cards-grid">
+              {cards.map((card) => (
+                <CardCard
+                  key={card.id}
+                  id={card.id}
+                  name={card.name}
+                  imgUrl={card.imgUrl}
+                />
+              ))}
+            </section>
+          )}
 
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  gap: "16px",
-                  marginTop: "28px",
-                }}
+          {/* A paginação aparece sempre que houver para onde ir
+              (antes ela sumia junto com as cartas e o usuário ficava preso) */}
+          {!carregando && !erro && (pagina > 1 || temMais) && (
+            <div className="paginacao">
+              <button
+                type="button"
+                className="paginacao-botao"
+                disabled={pagina === 1}
+                onClick={() => mudarPagina(pagina - 1)}
               >
-                <button
-                  type="button"
-                  disabled={pagina === 1}
-                  onClick={() => setPagina((prev) => Math.max(1, prev - 1))}
-                  style={{
-                    backgroundColor: pagina === 1 ? "#555555" : "#d61e92",
-                    color: "#FFFFFF",
-                    border: "none",
-                    borderRadius: "8px",
-                    padding: "8px 16px",
-                    fontWeight: 700,
-                    cursor: pagina === 1 ? "not-allowed" : "pointer",
-                  }}
-                >
-                  Anterior
-                </button>
+                Anterior
+              </button>
 
-                <span style={{ color: "#FFFFFF", fontWeight: 700 }}>
-                  Página {pagina}
-                </span>
+              <span className="paginacao-numero">
+                Página {pagina} de {totalPaginas}
+              </span>
 
-                <button
-                  type="button"
-                  onClick={() => setPagina((prev) => prev + 1)}
-                  style={{
-                    backgroundColor: "#d61e92",
-                    color: "#FFFFFF",
-                    border: "none",
-                    borderRadius: "8px",
-                    padding: "8px 16px",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  Próxima
-                </button>
-              </div>
-            </>
+              <button
+                type="button"
+                className="paginacao-botao"
+                disabled={!temMais}
+                onClick={() => mudarPagina(pagina + 1)}
+              >
+                Próxima
+              </button>
+            </div>
           )}
         </section>
       </main>
