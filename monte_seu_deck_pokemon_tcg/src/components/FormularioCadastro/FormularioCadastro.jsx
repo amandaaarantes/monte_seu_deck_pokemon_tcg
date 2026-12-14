@@ -56,7 +56,7 @@ const FormularioCadastro = ({
         setErrosCampos({ ...errosCampos, [campo]: "" });
     };
 
-    const handleSubmit = (evento) => {
+    const handleSubmit = async (evento) => {
         evento.preventDefault();
 
         // Valida com o Zod ANTES de enviar para o servidor
@@ -70,7 +70,12 @@ const FormularioCadastro = ({
 
         setErrosCampos({});
         if (onSubmitCadastro) {
-            onSubmitCadastro(formData);
+            // Se o servidor recusar algum campo (ex: email já cadastrado),
+            // o erro volta para cá e aparece embaixo do campo, igual aos erros do Zod
+            const errosDoServidor = await onSubmitCadastro(formData);
+            if (errosDoServidor) {
+                setErrosCampos(errosDoServidor);
+            }
         }
     };
 

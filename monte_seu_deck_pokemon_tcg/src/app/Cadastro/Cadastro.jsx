@@ -11,6 +11,9 @@ const Cadastro = () => {
     const [erro, setErro] = useState("");
     const [carregando, setCarregando] = useState(false);
 
+    // Envia o cadastro para o back-end
+    // Se o back-end recusar algum campo (ex: email já cadastrado), devolve esses erros
+    // para o formulário mostrar embaixo do campo certo
     const handleCadastro = async (dadosForm) => {
         setErro("");
         setCarregando(true);
@@ -24,6 +27,16 @@ const Cadastro = () => {
             alert("Conta criada com sucesso! Agora faça seu login.");
             navigate("/login");
         } catch (err) {
+            if (err.erros) {
+                // Transforma [{ campo: "email", mensagem: "..." }] em { email: "..." }
+                const errosDoServidor = {};
+                err.erros.forEach((e) => {
+                    errosDoServidor[e.campo] = e.mensagem;
+                });
+                return errosDoServidor;
+            }
+
+            // Erro sem campo (servidor fora do ar, por exemplo): mostra na caixa geral
             setErro(err.message);
         } finally {
             setCarregando(false);
