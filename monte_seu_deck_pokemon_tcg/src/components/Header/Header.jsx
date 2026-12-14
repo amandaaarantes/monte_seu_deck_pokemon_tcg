@@ -1,12 +1,22 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import logo from "../../assets/logoPokemon.png";
-import { FaRegUserCircle, FaBars, FaTimes } from "react-icons/fa";
+import { FaRegUserCircle, FaBars, FaTimes, FaSignOutAlt } from "react-icons/fa";
+import { estaLogado, limparSessao } from "../../services/api";
 import "./Header.css";
 
 const Header = () => {
+    const navigate = useNavigate();
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
     const [menuAberto, setMenuAberto] = useState(false);
+    const logado = estaLogado();
+
+    // Logout: apaga o token do navegador e volta para o login
+    const handleSair = () => {
+        limparSessao();
+        setMenuAberto(false);
+        navigate("/login");
+    };
 
     useEffect(() => {
         const handleResize = () => {
@@ -61,14 +71,27 @@ const Header = () => {
                     ))}
                 </ul>
 
-                <Link
-                    to="/login"
-                    className="header-usuario-link"
-                    onClick={() => setMenuAberto(false)}
-                    aria-label="Ir para tela de Login"
-                >
-                    <FaRegUserCircle size={isMobile ? 30 : 35} color="#ff007f" />
-                </Link>
+                {/* Logado: mostra o botão Sair. Deslogado: mostra o ícone que leva ao login */}
+                {logado ? (
+                    <button
+                        type="button"
+                        className="header-botao-sair"
+                        onClick={handleSair}
+                        aria-label="Sair da conta"
+                    >
+                        <FaSignOutAlt size={isMobile ? 18 : 20} />
+                        <span>Sair</span>
+                    </button>
+                ) : (
+                    <Link
+                        to="/login"
+                        className="header-usuario-link"
+                        onClick={() => setMenuAberto(false)}
+                        aria-label="Ir para tela de Login"
+                    >
+                        <FaRegUserCircle size={isMobile ? 30 : 35} color="#ff007f" />
+                    </Link>
+                )}
 
                 <button
                     type="button"
