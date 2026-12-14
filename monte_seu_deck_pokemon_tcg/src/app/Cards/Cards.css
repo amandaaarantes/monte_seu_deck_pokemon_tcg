@@ -146,6 +146,48 @@ main:has(.cards-container) {
   align-items: start;
 }
 
+/* Mensagens: "Buscando cartas...", "Nenhuma carta encontrada" etc. */
+.cards-mensagem {
+  color: #ffffff;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.cards-erro {
+  color: #ff6b9d;
+}
+
+/* Paginação: Anterior | Página X | Próxima */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.paginacao-botao {
+  background-color: #d61e92;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Botão desativado: na primeira página (Anterior) ou na última (Próxima) */
+.paginacao-botao:disabled {
+  background-color: #555555;
+  cursor: not-allowed;
+}
+
+.paginacao-numero {
+  color: #ffffff;
+  font-weight: 700;
+}
+
 @media (max-width: 64rem) {
   .cards-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
