@@ -34,7 +34,7 @@ const Header = () => {
     const barra = [
         { nome: "Monte Seu Deck", path: "/monte-seu-deck" },
         { nome: "Cartas", path: "/cartas" },
-        { nome: "Deck Sugeridos", path: "/decks-sugeridos" },
+        { nome: "Decks Sugeridos", path: "/decks-sugeridos" },
         { nome: "Meus Decks", path: "/meus-decks" },
     ];
 
