@@ -68,10 +68,44 @@ async function conferirCartas(cartas) {
       name: cartaApi.name,
       imgUrl: cartaApi.imgUrl,
       quantity: carta.quantity,
+      pokemonBasico: cartaApi.pokemonBasico,
     });
   });
 
   return { erros, cartasCompletas };
+}
+
+// Diz se o deck já está pronto para jogar, e o que falta se não estiver
+// Regras do Pokémon TCG: exatamente 60 cartas e pelo menos 1 Pokémon Básico
+// O deck pode ser SALVO mesmo incompleto (fica "em montagem"), essas regras só geram o aviso
+function statusDoDeck(cartas) {
+  const problemas = [];
+  const total = cartas.reduce((soma, carta) => soma + carta.quantity, 0);
+
+  if (total < MAXIMO_CARTAS) {
+    const faltam = MAXIMO_CARTAS - total;
+    problemas.push(
+      faltam === 1 ? "Falta 1 carta para completar 60" : `Faltam ${faltam} cartas para completar 60`
+    );
+  }
+
+  if (!cartas.some((carta) => carta.pokemonBasico)) {
+    problemas.push("Precisa de pelo menos 1 Pokémon Básico");
+  }
+
+  return { valido: problemas.length === 0, problemas };
+}
+
+// Decks salvos antes desta regra existir não guardaram o "pokemonBasico" das cartas
+// Aqui busca essa informação na TCGdex só para as cartas que não têm
+async function completarCartasAntigas(cartas) {
+  return Promise.all(
+    cartas.map(async (carta) => {
+      if (carta.pokemonBasico !== undefined) return carta;
+      const cartaApi = await buscarCartaPorId(carta.id);
+      return { ...carta, pokemonBasico: cartaApi ? cartaApi.pokemonBasico : false };
+    })
+  );
 }
 
 // Monta o resumo de um deck (o que aparece na tela "Meus Decks")
@@ -82,8 +116,33 @@ function resumoDoDeck(deck) {
     // A capa do deck é a imagem da primeira carta
     imgUrl: deck.cards.length > 0 ? deck.cards[0].imgUrl : null,
     totalCards: deck.cards.reduce((soma, carta) => soma + carta.quantity, 0),
+    status: statusDoDeck(deck.cards),
   };
 }
+
+// VALIDAR: POST /api/decks/validar → diz se uma lista de cartas forma um deck válido
+// Não salva nada: a tela "Monte seu Deck" chama enquanto a pessoa monta, para mostrar o status
+
+router.post("/validar", async (req, res) => {
+  const resultado = deckSchema.pick({ cards: true }).safeParse(req.body);
+  if (!resultado.success) {
+    return res.status(400).json({ erros: formatarErrosZod(resultado.error) });
+  }
+
+  try {
+    const { erros, cartasCompletas } = await conferirCartas(resultado.data.cards);
+    const status = statusDoDeck(cartasCompletas);
+
+    // Erros que impedem salvar (ex: 5 cópias da mesma carta) também viram problemas
+    status.problemas.unshift(...erros.map((erro) => erro.mensagem));
+    status.valido = status.problemas.length === 0;
+
+    res.json(status);
+  } catch (erro) {
+    console.error("Erro na rota POST /api/decks/validar:", erro.message);
+    res.status(502).json({ mensagem: "Não foi possível conferir as cartas agora" });
+  }
+});
 
 // READ: GET /api/decks → lista os decks do usuário logado
 
@@ -93,7 +152,15 @@ router.get("/", async (req, res) => {
   // Filtra só os decks de quem está logado
   const meusDecks = decks.filter((deck) => deck.usuarioId === req.usuario.id);
 
-  res.json(meusDecks.map(resumoDoDeck));
+  try {
+    const decksCompletos = await Promise.all(
+      meusDecks.map(async (deck) => ({ ...deck, cards: await completarCartasAntigas(deck.cards) }))
+    );
+    res.json(decksCompletos.map(resumoDoDeck));
+  } catch (erro) {
+    console.error("Erro na rota GET /api/decks:", erro.message);
+    res.status(502).json({ mensagem: "Não foi possível carregar os decks agora" });
+  }
 });
 
 // READ: GET /api/decks/:id → mostra um deck com todas as cartas
@@ -110,12 +177,18 @@ router.get("/:id", async (req, res) => {
 
   // Cada carta vai com "energiaBasica" para a tela de edição saber
   // quais cartas podem passar de 4 cópias
-  const cartas = deck.cards.map((carta) => ({
-    ...carta,
-    energiaBasica: ehEnergiaBasicaPorNome(carta.name),
-  }));
+  try {
+    const cartasCompletas = await completarCartasAntigas(deck.cards);
+    const cartas = cartasCompletas.map((carta) => ({
+      ...carta,
+      energiaBasica: ehEnergiaBasicaPorNome(carta.name),
+    }));
 
-  res.json({ ...resumoDoDeck(deck), cards: cartas });
+    res.json({ ...resumoDoDeck({ ...deck, cards: cartasCompletas }), cards: cartas });
+  } catch (erro) {
+    console.error("Erro na rota GET /api/decks/:id:", erro.message);
+    res.status(502).json({ mensagem: "Não foi possível carregar o deck agora" });
+  }
 });
 
 // CREATE: POST /api/decks → cria um deck novo

@@ -66,14 +66,40 @@
     gap: 1.25rem;
 }
 
+/* Título com efeito de letras em 3D ("extrudadas") que balançam devagar
+   A sombra é feita de 7 camadas, cada uma 1px mais longe e um pouco mais escura,
+   o que dá a impressão de profundidade */
 .landing-hero-titulo {
+    --cor-sombra: #ff4fd8; /* rosa claro: a cor das "laterais" das letras */
+
     margin: 0;
-    color: var(--pink);
-    font-weight: 900;
-    font-size: clamp(1.65rem, 2.5vw, 2.35rem);
-    line-height: 1.22;
-    letter-spacing: -0.01em;
-    text-shadow: 0 0.0625rem 0.75rem rgba(0, 0, 0, 0.45);
+    color: #ffffff; /* letra branca, com a "lateral" 3D em rosa */
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 2.3vw, 2.15rem);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-shadow:
+        1px 1px 0 color-mix(in srgb, var(--cor-sombra) 80%, #000),
+        2px 2px 0 color-mix(in srgb, var(--cor-sombra) 70%, #000),
+        3px 3px 0 color-mix(in srgb, var(--cor-sombra) 60%, #000),
+        4px 4px 0 color-mix(in srgb, var(--cor-sombra) 50%, #000),
+        5px 5px 0 color-mix(in srgb, var(--cor-sombra) 40%, #000),
+        6px 6px 0 color-mix(in srgb, var(--cor-sombra) 30%, #000),
+        7px 7px 12px rgba(0, 0, 0, 0.5);
+    animation: titulo-balancando 3s ease-in-out infinite;
+}
+
+@keyframes titulo-balancando {
+    0%, 100% { transform: rotate(-2deg) translateY(2px); }
+    50%      { transform: rotate(2deg) translateY(-4px); }
+}
+
+/* Para quem pediu ao sistema "reduzir movimento" (acessibilidade): o título fica parado */
+@media (prefers-reduced-motion: reduce) {
+    .landing-hero-titulo {
+        animation: none;
+    }
 }
 
 .landing-hero-botao {

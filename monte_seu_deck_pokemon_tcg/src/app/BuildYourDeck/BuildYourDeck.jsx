@@ -4,6 +4,7 @@ import './BuildYourDeck.css';
 import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
 import CardDeckCard from '../../components/CardDeckCard/CardDeckCard';
+import StatusDeck from '../../components/StatusDeck/StatusDeck';
 import { requisicaoApi } from '../../services/api';
 
 const BuildYourDeck = () => {
@@ -44,9 +45,9 @@ const BuildYourDeck = () => {
         if (searchText.trim()) params.append("nome", searchText.trim());
         params.append("pagina", "1");
 
+        // O back-end responde { cartas: [...], temMais: true/false }
         const dados = await requisicaoApi(`/cartas?${params.toString()}`);
-        const lista = Array.isArray(dados) ? dados : dados.cartas || [];
-        setAvailableCards(lista);
+        setAvailableCards(dados.cartas);
       } catch (err) {
         console.error(err.message);
         setAvailableCards([]);
@@ -57,6 +58,33 @@ const BuildYourDeck = () => {
 
     return () => clearTimeout(timer);
   }, [searchText]);
+
+  // Status do deck (válido ou em montagem), conferido pelo back-end
+  // Espera a pessoa parar de clicar por meio segundo antes de conferir (igual à busca)
+  // "cartasDoDeck" é a lista em texto: serve para saber se o status é da lista ATUAL
+  const cartasDoDeck = JSON.stringify(
+    deckCards.map((card) => ({ id: card.id, quantity: card.quantity }))
+  );
+  const [conferido, setConferido] = useState({ cartas: null, status: null });
+  const statusDeck = conferido.status;
+  const conferindo = conferido.cartas !== cartasDoDeck;
+
+  useEffect(() => {
+    const timer = setTimeout(async () => {
+      let status = null;
+      try {
+        status = await requisicaoApi("/decks/validar", {
+          method: "POST",
+          body: JSON.stringify({ cards: JSON.parse(cartasDoDeck) }),
+        });
+      } catch (err) {
+        console.error(err.message);
+      }
+      setConferido({ cartas: cartasDoDeck, status });
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [cartasDoDeck]);
 
   const totalCards = deckCards.reduce((sum, card) => sum + card.quantity, 0);
 
@@ -107,19 +135,20 @@ const BuildYourDeck = () => {
         })),
       };
 
-      if (deckId) {
-        await requisicaoApi(`/decks/${deckId}`, {
-          method: "PUT",
-          body: JSON.stringify(payload),
-        });
-      } else {
-        await requisicaoApi("/decks", {
-          method: "POST",
-          body: JSON.stringify(payload),
-        });
-      }
+      // O back-end devolve o deck salvo, já com o status (válido ou em montagem)
+      const deckSalvo = await requisicaoApi(deckId ? `/decks/${deckId}` : "/decks", {
+        method: deckId ? "PUT" : "POST",
+        body: JSON.stringify(payload),
+      });
 
-      alert("Deck salvo com sucesso!");
+      // O deck pode ser salvo incompleto, mas a pessoa fica sabendo o que falta
+      if (deckSalvo.status && !deckSalvo.status.valido) {
+        alert(
+          "Deck salvo! Ele ainda está em montagem:\n- " + deckSalvo.status.problemas.join("\n- ")
+        );
+      } else {
+        alert("Deck salvo com sucesso! Ele está pronto para jogar.");
+      }
       navigate("/meus-decks");
     } catch (err) {
       alert(err.message);
@@ -218,6 +247,8 @@ const BuildYourDeck = () => {
                   </div>
 
                   <span className="deck-counter">{totalCards}/60 cartas</span>
+
+                  <StatusDeck status={statusDeck} carregando={conferindo} />
                 </div>
               </div>
 

@@ -90,6 +90,7 @@ const MyDecks = () => {
                   title={deck.name}
                   imgUrl={deck.imgUrl || "https://images.pokemontcg.io/sv6/130.png"}
                   imgAlt={deck.name}
+                  status={deck.status}
                   onEdit={handleEditDeck}
                   onView={handleViewDeck}
                   onDelete={handleDeleteDeck}

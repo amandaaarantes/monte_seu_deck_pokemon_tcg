@@ -1,0 +1,41 @@
+.status-deck {
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.status-deck i {
+  margin-right: 0.3rem;
+}
+
+/* Deck pronto para jogar */
+.status-deck-valido {
+  background-color: #c8f7d4;
+  color: #0f5b2a;
+}
+
+/* Deck em montagem: aviso em roxo, igual aos erros dos formulários */
+.status-deck-invalido {
+  background-color: #330659;
+  color: #ffffff;
+}
+
+.status-deck-titulo {
+  margin: 0;
+}
+
+.status-deck-invalido ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+  font-weight: 500;
+}
+
+.status-deck-conferindo {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-weight: 500;
+}
