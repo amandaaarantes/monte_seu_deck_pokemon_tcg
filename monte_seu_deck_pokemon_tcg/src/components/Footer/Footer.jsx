@@ -5,15 +5,15 @@ const Footer = () => {
     const desenvolvedores = [
         {
             nome: "Karol Luiza Paiva Silva",
-            githubUrl: "https://github.com",
+            githubUrl: "https://github.com/karolluiza06",
         },
         {
             nome: "Amanda de Almeida Arantes",
-            githubUrl: "https://github.com",
+            githubUrl: "https://github.com/amandaaarantes",
         },
         {
             nome: "Rafaella Gonzales",
-            githubUrl: "https://github.com",
+            githubUrl: "https://github.com/Rafagfolch",
         },
     ];
 
