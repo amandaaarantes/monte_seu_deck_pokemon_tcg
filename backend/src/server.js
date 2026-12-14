@@ -34,7 +34,8 @@ app.use("/api/cartas", verificarToken, cartasRotas);
 app.use("/api/decks", decksRotas);
 
 // Rotas de decks sugeridos (ficam em /api/decks-sugeridos e /api/decks-sugeridos/:id)
-app.use("/api/decks-sugeridos", decksSugeridosRotas);
+// Também são privadas: a aplicação só pode ser usada com login
+app.use("/api/decks-sugeridos", verificarToken, decksSugeridosRotas);
 
 // Liga o servidor
 app.listen(PORTA, () => {

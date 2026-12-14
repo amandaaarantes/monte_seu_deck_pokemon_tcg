@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import CardDeck from "../../components/CardDeck/CardDeck";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
-import { requisicaoApi, obterToken } from "../../services/api";
+import { requisicaoApi } from "../../services/api";
 import "./MyDecks.css";
 
 const MyDecks = () => {
@@ -13,12 +13,6 @@ const MyDecks = () => {
   const [erro, setErro] = useState("");
 
   useEffect(() => {
-    if (!obterToken()) {
-      setErro("Você precisa estar logado para acessar seus decks.");
-      setCarregando(false);
-      return;
-    }
-
     const carregarDecks = async () => {
       try {
         const dados = await requisicaoApi("/decks");
@@ -78,11 +72,6 @@ const MyDecks = () => {
           {erro && (
             <div className="my-decks-erro">
               <p>{erro}</p>
-              {!obterToken() && (
-                <Link to="/login" className="my-decks-login-link">
-                  Ir para o Login
-                </Link>
-              )}
             </div>
           )}
 

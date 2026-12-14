@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import Header from "../../components/Header/Header";
 import FormularioLogin from "../../components/FormularioLogin/FormularioLogin";
 import Footer from "../../components/Footer/Footer";
@@ -8,7 +8,10 @@ import "./Login.css";
 
 const Login = () => {
     const navigate = useNavigate();
-    const [erro, setErro] = useState("");
+    const location = useLocation();
+
+    // Se o usuário foi mandado para cá pelo RotaPrivada, já começa mostrando o aviso
+    const [erro, setErro] = useState(location.state?.mensagem || "");
     const [carregando, setCarregando] = useState(false);
 
     const handleLogin = async (dadosForm) => {

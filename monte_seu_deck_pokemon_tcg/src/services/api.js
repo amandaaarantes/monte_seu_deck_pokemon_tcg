@@ -23,6 +23,30 @@ export function obterUsuario() {
   return dados ? JSON.parse(dados) : null;
 }
 
+// Confere se existe um token salvo E se ele ainda está dentro da validade
+// O JWT tem 3 partes separadas por ponto: cabeçalho.dados.assinatura
+// A parte do meio (dados) guarda o "exp": a data em que o token vence (em segundos)
+export function estaLogado() {
+  const token = obterToken();
+  if (!token) return false;
+
+  try {
+    const dados = JSON.parse(atob(token.split(".")[1]));
+    const venceu = dados.exp * 1000 < Date.now();
+
+    if (venceu) {
+      limparSessao();
+      return false;
+    }
+
+    return true;
+  } catch {
+    // Token com formato estranho: trata como se não estivesse logado
+    limparSessao();
+    return false;
+  }
+}
+
 // Função padrão para fazer pedidos ao back-end
 export async function requisicaoApi(caminho, opcoes = {}) {
   const token = obterToken();
@@ -43,6 +67,13 @@ export async function requisicaoApi(caminho, opcoes = {}) {
   });
 
   const dados = await resposta.json().catch(() => null);
+
+  // Se o back-end recusou o token (401), a sessão acabou: limpa e manda para o login
+  // (no próprio /login o 401 significa "senha errada", então ali não redireciona)
+  if (resposta.status === 401 && caminho !== "/login") {
+    limparSessao();
+    window.location.href = "/login";
+  }
 
   // Se o back-end devolveu erro (400, 401, 404, 409, 502...)
   if (!resposta.ok) {

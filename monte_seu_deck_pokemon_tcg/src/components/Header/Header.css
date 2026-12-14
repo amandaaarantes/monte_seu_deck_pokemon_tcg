@@ -58,6 +58,26 @@
     cursor: pointer;
 }
 
+.header-botao-sair {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 2px solid #ff007f;
+    border-radius: 20px;
+    color: #ff007f;
+    padding: 6px 14px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.header-botao-sair:hover {
+    background-color: #ff007f;
+    color: #ffffff;
+}
+
 .header-botao-menu {
     display: none;
     background: none;
