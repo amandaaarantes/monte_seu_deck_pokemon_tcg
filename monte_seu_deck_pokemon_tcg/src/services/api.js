@@ -79,7 +79,12 @@ export async function requisicaoApi(caminho, opcoes = {}) {
   if (!resposta.ok) {
     if (dados?.erros && Array.isArray(dados.erros)) {
       const mensagens = dados.erros.map((e) => e.mensagem).join(" | ");
-      throw new Error(mensagens);
+      const erro = new Error(mensagens);
+
+      // Guarda também a lista { campo, mensagem }, para o formulário
+      // mostrar cada erro embaixo do campo certo (ex: "Este email já está cadastrado")
+      erro.erros = dados.erros;
+      throw erro;
     }
 
     throw new Error(dados?.mensagem || "Erro ao comunicar com o servidor");
