@@ -5,14 +5,18 @@ import { z } from "zod";
 export const cadastroSchema = z
   .object({
     nome: z.string({ error: "O nome é obrigatório" }).trim().min(1, "O nome é obrigatório"),
+    // Formato dd/mm/aaaa (ex: 25/12/2000) - o front já coloca as barras sozinho
     dataNascimento: z
       .string({ error: "A data de nascimento é obrigatória" })
       .trim()
-      .min(1, "A data de nascimento é obrigatória"),
+      .min(1, "A data de nascimento é obrigatória")
+      .regex(/^\d{2}\/\d{2}\/\d{4}$/, "A data precisa estar no formato dd/mm/aaaa"),
+    // Formato (35) 99999-9999 (celular) ou (35) 3622-1234 (fixo)
     telefone: z
       .string({ error: "O telefone é obrigatório" })
       .trim()
-      .min(1, "O telefone é obrigatório"),
+      .min(1, "O telefone é obrigatório")
+      .regex(/^\(\d{2}\) \d{4,5}-\d{4}$/, "O telefone precisa estar no formato (99) 99999-9999"),
     email: z
       .string({ error: "O email é obrigatório" })
       .trim()

@@ -9,7 +9,14 @@ import {
 } from "react-icons/fa";
 import CampoCadastro from "../Campo/Campo";
 import BotaoAuth from "../BotaoAuth/BotaoAuth";
+import { mascaraData, mascaraTelefone } from "../../utils/mascaras";
 import "./FormularioCadastro.css";
+
+// Quais campos têm máscara, e qual função formata cada um
+const MASCARAS = {
+    dataNascimento: mascaraData,
+    telefone: mascaraTelefone,
+};
 
 const FormularioCadastro = ({
     onSubmitCadastro,
@@ -29,9 +36,16 @@ const FormularioCadastro = ({
     });
 
     const handleChange = (campo) => (evento) => {
+        let valor = evento.target.value;
+
+        // Se o campo tiver máscara (data ou telefone), formata enquanto a pessoa digita
+        if (MASCARAS[campo]) {
+            valor = MASCARAS[campo](valor);
+        }
+
         setFormData({
             ...formData,
-            [campo]: evento.target.value,
+            [campo]: valor,
         });
     };
 
@@ -56,7 +70,8 @@ const FormularioCadastro = ({
             name: "dataNascimento",
             label: "Data de Nascimento",
             type: "text",
-            placeholder: "dd/mm/yy",
+            inputMode: "numeric",
+            placeholder: "dd/mm/aaaa",
             icone: <FaRegCalendarAlt size={16} aria-hidden="true" />,
         },
         {
@@ -64,7 +79,8 @@ const FormularioCadastro = ({
             name: "telefone",
             label: "Telefone",
             type: "tel",
-            placeholder: "( ) xxxx-xxxx",
+            inputMode: "numeric",
+            placeholder: "(35) 99999-9999",
             icone: <FaPhoneAlt size={15} aria-hidden="true" />,
         },
         {
@@ -124,6 +140,7 @@ const FormularioCadastro = ({
                         id={campo.id}
                         label={campo.label}
                         type={campo.type}
+                        inputMode={campo.inputMode}
                         placeholder={campo.placeholder}
                         value={formData[campo.name]}
                         onChange={handleChange(campo.name)}

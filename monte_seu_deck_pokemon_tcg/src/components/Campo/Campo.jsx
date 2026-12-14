@@ -4,6 +4,7 @@ const Campo = ({
     id,
     label,
     type = "text",
+    inputMode,
     placeholder,
     value,
     onChange,
@@ -20,6 +21,7 @@ const Campo = ({
                 <input
                     id={id}
                     type={type}
+                    inputMode={inputMode} // "numeric" abre o teclado de números no celular
                     className="campo-input cadastro-input"
                     placeholder={placeholder}
                     value={value}
