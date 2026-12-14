@@ -150,7 +150,15 @@ export async function buscarCartas({ nome, categoria, subtipo, pagina } = {}) {
   };
 }
 
+// Cache das cartas já buscadas por id (os dados de uma carta não mudam)
+// Assim, conferir o mesmo deck várias vezes não pede tudo de novo para a TCGdex
+const cacheCartas = new Map();
+
 export async function buscarCartaPorId(id) {
+  if (cacheCartas.has(id)) {
+    return cacheCartas.get(id);
+  }
+
   const url = `${URL_BASE}/cards/${encodeURIComponent(id)}`;
   const resposta = await pedirParaApi(url);
 
@@ -178,12 +186,17 @@ export async function buscarCartaPorId(id) {
     subtipo = ehEnergiaBasicaPorNome(carta.name) ? "Básica" : "Especial";
   }
 
-  return {
+  const cartaFormatada = {
     id: carta.id,
     name: carta.name,
     imgUrl: carta.image ? `${carta.image}/high.webp` : null,
     collection: carta.set ? carta.set.name : null,
     category: carta.category || null,
     subtype: subtipo,
+    // Todo deck precisa de pelo menos 1 Pokémon Básico (a TCGdex manda stage: "Básico")
+    pokemonBasico: carta.category === "Pokémon" && carta.stage === "Básico",
   };
+
+  cacheCartas.set(id, cartaFormatada);
+  return cartaFormatada;
 }

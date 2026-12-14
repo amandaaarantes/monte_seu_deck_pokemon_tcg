@@ -29,8 +29,9 @@ API REST responsável pela autenticação de usuários, consulta e filtragem de 
 | `GET` | `/api/cartas/:id` | Sim | Retorna os detalhes completos de uma carta específica pelo ID. |
 | `GET` | `/api/decks-sugeridos` | Sim | Lista os decks sugeridos de campeonatos com suas cartas de capa. |
 | `GET` | `/api/decks-sugeridos/:id` | Sim | Retorna os detalhes e todas as cartas de um deck sugerido. |
-| `GET` | `/api/decks` | Sim | Lista todos os decks salvos pelo usuário autenticado. |
+| `GET` | `/api/decks` | Sim | Lista todos os decks salvos pelo usuário autenticado, com o status de cada um (válido ou em montagem). |
 | `POST` | `/api/decks` | Sim | Cria um novo deck para o usuário (máx. 60 cartas e 4 cópias por carta, exceto Energia Básica). |
+| `POST` | `/api/decks/validar` | Sim | Confere uma lista de cartas sem salvar: responde `{ valido, problemas }` (deck válido = exatamente 60 cartas e pelo menos 1 Pokémon Básico). |
 | `PUT` | `/api/decks/:id` | Sim | Atualiza o nome ou as cartas de um deck do usuário. |
 | `DELETE` | `/api/decks/:id` | Sim | Remove um deck do usuário autenticado. |
 
