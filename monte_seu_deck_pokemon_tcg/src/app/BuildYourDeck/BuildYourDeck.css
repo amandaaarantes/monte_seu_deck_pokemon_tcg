@@ -191,11 +191,33 @@ main:has(.build-deck-container) {
   .build-deck-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Celular/tablet: a lista de cartas para escolher ganha rolagem própria,
+     para o painel do deck (nome, contador e cartas escolhidas) aparecer logo abaixo
+     sem precisar rolar a lista inteira */
+  .build-deck-left .pink-box {
+    min-height: auto;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .build-deck-right .pink-box:not(.deck-header-box) {
+    min-height: 10rem;
+  }
 }
 
 @media (max-width: 37.5rem) {
+  main:has(.build-deck-container) {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .pink-box {
+    padding: 1rem;
+  }
+
   .left-cards-grid,
   .right-cards-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 0.5rem;
   }
 }
