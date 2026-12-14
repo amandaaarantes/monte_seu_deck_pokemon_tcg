@@ -13,14 +13,16 @@ const CardDeck = ({ id, title, imgUrl, imgAlt, onEdit, onView, onDelete }) => {
 
             <div className="card-deck-btns">
 
-                <button type="button" className="btn" onClick={() => onEdit(id)}>
-                <i class="fa-solid fa-pen-to-square"></i>
+                {/* No React o atributo é "className" (e não "class", que é palavra reservada do JavaScript)
+                    O aria-label diz o que o botão faz para quem usa leitor de tela, já que ele só tem ícone */}
+                <button type="button" className="btn" onClick={() => onEdit(id)} aria-label={`Editar ${title}`}>
+                    <i className="fa-solid fa-pen-to-square"></i>
                 </button>
-                <button type="button" className="btn" onClick={() => onView(id)}>
-                <i class="fa-solid fa-eye"></i>
+                <button type="button" className="btn" onClick={() => onView(id)} aria-label={`Visualizar ${title}`}>
+                    <i className="fa-solid fa-eye"></i>
                 </button>
-                <button type="button" className="btn" onClick={() => onDelete(id)}>
-                <i class="fa-solid fa-trash"></i>
+                <button type="button" className="btn" onClick={() => onDelete(id)} aria-label={`Excluir ${title}`}>
+                    <i className="fa-solid fa-trash"></i>
                 </button>
             </div>
         </article>
