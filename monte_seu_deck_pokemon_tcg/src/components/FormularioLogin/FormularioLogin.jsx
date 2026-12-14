@@ -3,6 +3,7 @@ import { FaRegEnvelope, FaEye, FaEyeSlash } from "react-icons/fa";
 import CampoCadastro from "../Campo/Campo";
 import BotaoAuth from "../BotaoAuth/BotaoAuth";
 import { Link } from "react-router-dom";
+import { loginSchema, errosPorCampo } from "../../validacoes/usuarioSchema";
 import "./FormularioLogin.css";
 
 const FormularioLogin = ({
@@ -17,15 +18,32 @@ const FormularioLogin = ({
     senha: "",
   });
 
+  // Erros de validação de cada campo. Ex: { senha: "A senha é obrigatória" }
+  const [errosCampos, setErrosCampos] = useState({});
+
   const handleChange = (campo) => (evento) => {
     setFormData({
       ...formData,
       [campo]: evento.target.value,
     });
+
+    // Quando a pessoa volta a digitar no campo, o erro dele some
+    setErrosCampos({ ...errosCampos, [campo]: "" });
   };
 
   const handleSubmit = (evento) => {
     evento.preventDefault();
+
+    // Valida com o Zod ANTES de enviar para o servidor
+    const resultado = loginSchema.safeParse(formData);
+
+    if (!resultado.success) {
+      // Mostra os erros embaixo de cada campo e NÃO envia o formulário
+      setErrosCampos(errosPorCampo(resultado.error));
+      return;
+    }
+
+    setErrosCampos({});
     if (onSubmitLogin) {
       onSubmitLogin(formData);
     }
@@ -76,6 +94,7 @@ const FormularioLogin = ({
             value={formData[campo.name]}
             onChange={handleChange(campo.name)}
             icone={campo.icone}
+            erro={errosCampos[campo.name]}
           />
         ))}
 
@@ -99,6 +118,7 @@ const FormularioLogin = ({
           <BotaoAuth
             label={carregando ? "Entrando..." : "Login"}
             type="submit"
+            disabled={carregando}
           />
         </div>
 
