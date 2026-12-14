@@ -1,0 +1,16 @@
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    --bg-dark: #212121;
+    --pink: #d61e92;
+    --purple: #330659;
+    --txt-light: #ffffff;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--txt-light);
+    font-family: 'Montserrat', sans-serif;
+}

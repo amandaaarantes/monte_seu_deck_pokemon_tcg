@@ -1,0 +1,52 @@
+.suggested-deck-card {
+  background-color: #e62998;
+  border-radius: 18px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.suggested-deck-img {
+  width: 72%;
+  aspect-ratio: 63 / 88;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.suggested-deck-card h3 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.suggested-deck-card p {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.suggested-deck-btn {
+  background-color: #9ec5f8;
+  color: #1b1b2f;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 24px;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.suggested-deck-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.06);
+}

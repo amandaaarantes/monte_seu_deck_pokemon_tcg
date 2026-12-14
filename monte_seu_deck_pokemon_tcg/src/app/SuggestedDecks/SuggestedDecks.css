@@ -1,0 +1,62 @@
+main:has(.suggested-decks-container) {
+  background-color: var(--bg-escuro, #222222);
+  min-height: calc(100vh - 5rem);
+  width: 100%;
+  padding: 2.5rem 2rem 3.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.suggested-decks-container {
+  width: 100%;
+  max-width: 86rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.suggested-decks-title {
+  color: var(--lilac, #b598f5);
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+  font-weight: 800;
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 0 2.75rem;
+  line-height: 1.25;
+}
+
+.suggested-decks-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.suggested-decks-grid > * {
+  width: 100%;
+  max-width: none;
+}
+
+@media (max-width: 53.125rem) {
+  .suggested-decks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 34.375rem) {
+  main:has(.suggested-decks-container) {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .suggested-decks-title {
+    margin-bottom: 1.75rem;
+  }
+
+  .suggested-decks-grid {
+    grid-template-columns: 1fr;
+  }
+}
