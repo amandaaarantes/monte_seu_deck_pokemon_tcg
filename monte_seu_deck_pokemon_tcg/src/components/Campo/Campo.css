@@ -43,6 +43,24 @@
     color: rgba(28, 59, 85, 0.55);
 }
 
+/* Campo com erro de validação: borda roxa em volta da caixa */
+.campo-input-caixa.campo-com-erro {
+    box-shadow: 0 0 0 3px #330659;
+}
+
+/* Mensagem de erro que aparece embaixo do campo */
+.campo-erro {
+    align-self: flex-start;
+    background-color: #330659;
+    color: #ffffff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-left: 4px;
+}
+
 .campo-area-icone {
     display: inline-flex;
     align-items: center;

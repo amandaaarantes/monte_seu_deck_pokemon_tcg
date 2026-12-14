@@ -9,6 +9,7 @@ const Campo = ({
     value,
     onChange,
     icone,
+    erro, // mensagem de erro da validação (se não tiver erro, vem vazio)
     className = "",
 }) => {
     return (
@@ -17,7 +18,8 @@ const Campo = ({
                 {label}
             </label>
 
-            <div className="campo-input-caixa">
+            {/* Se tiver erro, a caixa ganha uma borda para destacar o campo */}
+            <div className={`campo-input-caixa ${erro ? "campo-com-erro" : ""}`.trim()}>
                 <input
                     id={id}
                     type={type}
@@ -26,10 +28,14 @@ const Campo = ({
                     placeholder={placeholder}
                     value={value}
                     onChange={onChange}
+                    aria-invalid={erro ? "true" : "false"}
                 />
 
                 {icone && <span className="campo-area-icone">{icone}</span>}
             </div>
+
+            {/* Mensagem de erro logo abaixo do campo */}
+            {erro && <span className="campo-erro">{erro}</span>}
         </div>
     );
 };

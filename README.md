@@ -44,6 +44,7 @@ Interface web em React + Vite que consome a API REST do back-end e a API TCGdex 
 - React Router DOM (navegação entre páginas e proteção de rotas privadas com token JWT)
 - HTML5, CSS3 (folhas de estilo dedicadas por componente/página, paleta própria, tipografia `Montserrat` e responsividade em `@media (max-width: 768px)`) e JavaScript
 - React Icons (ícones da interface)
+- Zod (validação dos formulários de Login e Cadastro antes de enviar ao back-end)
 
 ### Dependências e como instalar/rodar o front-end
 1. Acesse a pasta do front-end:
@@ -56,7 +57,7 @@ Interface web em React + Vite que consome a API REST do back-end e a API TCGdex 
    ```
 3. Caso precise instalar ou reinstalar pacotes específicos usados na interface e rotas:
    ```bash
-   npm install react-router-dom react-icons
+   npm install react-router-dom react-icons zod
    ```
 4. Inicie o servidor de desenvolvimento:
    ```bash

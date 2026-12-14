@@ -10,6 +10,7 @@ import {
 import CampoCadastro from "../Campo/Campo";
 import BotaoAuth from "../BotaoAuth/BotaoAuth";
 import { mascaraData, mascaraTelefone } from "../../utils/mascaras";
+import { cadastroSchema, errosPorCampo } from "../../validacoes/usuarioSchema";
 import "./FormularioCadastro.css";
 
 // Quais campos têm máscara, e qual função formata cada um
@@ -35,6 +36,9 @@ const FormularioCadastro = ({
         confirmarSenha: "",
     });
 
+    // Erros de validação de cada campo. Ex: { email: "Digite um email válido" }
+    const [errosCampos, setErrosCampos] = useState({});
+
     const handleChange = (campo) => (evento) => {
         let valor = evento.target.value;
 
@@ -47,10 +51,24 @@ const FormularioCadastro = ({
             ...formData,
             [campo]: valor,
         });
+
+        // Quando a pessoa volta a digitar no campo, o erro dele some
+        setErrosCampos({ ...errosCampos, [campo]: "" });
     };
 
     const handleSubmit = (evento) => {
         evento.preventDefault();
+
+        // Valida com o Zod ANTES de enviar para o servidor
+        const resultado = cadastroSchema.safeParse(formData);
+
+        if (!resultado.success) {
+            // Mostra os erros embaixo de cada campo e NÃO envia o formulário
+            setErrosCampos(errosPorCampo(resultado.error));
+            return;
+        }
+
+        setErrosCampos({});
         if (onSubmitCadastro) {
             onSubmitCadastro(formData);
         }
@@ -145,6 +163,7 @@ const FormularioCadastro = ({
                         value={formData[campo.name]}
                         onChange={handleChange(campo.name)}
                         icone={campo.icone}
+                        erro={errosCampos[campo.name]}
                     />
                 ))}
 
@@ -168,6 +187,7 @@ const FormularioCadastro = ({
                     <BotaoAuth
                         label={carregando ? "Cadastrando..." : "Cadastrar"}
                         type="submit"
+                        disabled={carregando}
                     />
                 </div>
             </form>
