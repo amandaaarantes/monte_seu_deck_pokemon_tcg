@@ -42,8 +42,6 @@ const Login = () => {
             <main className="login-main">
                 <FormularioLogin
                     onSubmitLogin={handleLogin}
-                    onGoogleClick={() => alert("Login com Google ainda não implementado.")}
-                    onEsqueceuSenha={() => alert("Entre em contato com o suporte para redefinir sua senha.")}
                     erro={erro}
                     carregando={carregando}
                 />

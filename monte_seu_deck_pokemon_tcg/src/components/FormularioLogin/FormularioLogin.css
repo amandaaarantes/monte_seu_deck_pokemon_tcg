@@ -1,7 +1,6 @@
 .formulario-login-card {
     width: 100%;
     max-width: 420px;
-    min-height: 510px;
     background-color: #D61E92;
     border-radius: 28px;
     padding: 44px 36px;
@@ -23,35 +22,6 @@
     margin-top: 18px;
     display: flex;
     justify-content: center;
-}
-
-.formulario-login-area-google {
-    margin-top: 14px;
-    display: flex;
-    justify-content: center;
-}
-
-.formulario-login-botao-google {
-    width: 100%;
-    max-width: 250px;
-    height: 42px;
-    background-color: #FFFFFF;
-    color: #1C3B55;
-    border: none;
-    border-radius: 10px;
-    font-family: "Montserrat", sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-}
-
-.formulario-login-botao-google:hover {
-    filter: brightness(0.97);
 }
 
 .formulario-login-links-abaixo {
@@ -101,7 +71,6 @@
 
 @media (max-width: 768px) {
     .formulario-login-card {
-        min-height: 460px;
         border-radius: 22px;
         padding: 34px 22px;
     }
@@ -112,12 +81,6 @@
 
     .formulario-login-area-botao {
         margin-top: 14px;
-    }
-
-    .formulario-login-botao-google {
-        max-width: 220px;
-        height: 40px;
-        font-size: 12px;
     }
 
     .formulario-login-link-botao {
