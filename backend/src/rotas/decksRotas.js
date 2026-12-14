@@ -4,7 +4,7 @@ import crypto from "crypto";
 import { verificarToken } from "../middlewares/autenticacao.js";
 import { deckSchema } from "../validacoes/deckSchema.js";
 import { lerArquivo, salvarArquivo } from "../utils/arquivo.js";
-import { buscarCartaPorId } from "../servicos/tcgdex.js";
+import { buscarCartaPorId, ehEnergiaBasicaPorNome } from "../servicos/tcgdex.js";
 
 const router = Router();
 
@@ -108,7 +108,14 @@ router.get("/:id", async (req, res) => {
     return res.status(404).json({ mensagem: "Deck não encontrado" });
   }
 
-  res.json({ ...resumoDoDeck(deck), cards: deck.cards });
+  // Cada carta vai com "energiaBasica" para a tela de edição saber
+  // quais cartas podem passar de 4 cópias
+  const cartas = deck.cards.map((carta) => ({
+    ...carta,
+    energiaBasica: ehEnergiaBasicaPorNome(carta.name),
+  }));
+
+  res.json({ ...resumoDoDeck(deck), cards: cartas });
 });
 
 // CREATE: POST /api/decks → cria um deck novo

@@ -6,12 +6,16 @@ const MAPA_SUBTIPOS = {
   Noturno: "Sombrio",
 };
 
+// Reconhece os nomes das Energias Básicas na TCGdex em português, por exemplo:
+// "Energia Fire Básica", "Energia de Fogo", "Energia de Raios", "Energia Psíquica"
 const REGEX_ENERGIA_BASICA =
-  /básica|^energia de (planta|grama|fogo|água|relâmpago|psíquico|luta|escuridão|metal|fada)$/i;
+  /básica|^energia (de )?(planta|grama|fogo|água|raios|relâmpago|psíquica|psíquico|luta|escuridão|metal|fada)$/i;
 
 const cacheImagens = new Map();
 
-function ehEnergiaBasicaPorNome(nome = "") {
+// Descobre pelo NOME se a carta é uma Energia Básica (ex: "Energia de Fogo", "Energia Psychic Básica")
+// Usado quando a TCGdex não manda a categoria da carta (como na listagem de cartas)
+export function ehEnergiaBasicaPorNome(nome = "") {
   return REGEX_ENERGIA_BASICA.test(nome.trim());
 }
 
@@ -51,6 +55,8 @@ async function filtrarCartasComImagemValida(cartas) {
       id: carta.id,
       name: carta.name,
       imgUrl: `${carta.image}/high.webp`,
+      // Avisa o front se a carta é Energia Básica (que pode ter mais de 4 cópias no deck)
+      energiaBasica: ehEnergiaBasicaPorNome(carta.name),
     }));
 
   const resultados = await Promise.all(
