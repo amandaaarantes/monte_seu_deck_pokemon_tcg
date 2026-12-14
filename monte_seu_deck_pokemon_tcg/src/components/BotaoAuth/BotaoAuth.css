@@ -20,6 +20,12 @@
     filter: brightness(0.96);
 }
 
+/* Botão desativado (enquanto envia o formulário) */
+.botao-auth:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
 @media (max-width: 768px) {
     .botao-auth {
         max-width: 220px;
