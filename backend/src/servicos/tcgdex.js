@@ -43,7 +43,8 @@ async function imagemExiste(url) {
     cacheImagens.set(url, valida);
     return valida;
   } catch {
-    cacheImagens.set(url, false);
+    // Falha de rede (internet caiu, TCGdex demorou): esconde a carta só desta vez,
+    // mas NÃO guarda no cache, senão ela ficaria escondida até reiniciar o servidor
     return false;
   }
 }
@@ -66,86 +67,87 @@ async function filtrarCartasComImagemValida(cartas) {
   return resultados.filter(Boolean);
 }
 
-export async function buscarCartas({ nome, categoria, subtipo, pagina } = {}) {
-  const semSubtipo = ehSubtipoTodos(subtipo);
-  const ehCategoriaEnergia = categoria === "Energia";
-  const paginaAtual = Number(pagina) || 1;
-  const itensPorLote = ehCategoriaEnergia ? 100 : 50;
+// Cache das listas de cartas: guarda a resposta da TCGdex para cada busca/filtro,
+// assim trocar de página não precisa baixar a lista de novo
+// Chave: a URL da busca | Valor: { cartas, horario }
+const cacheListas = new Map();
+const VALIDADE_CACHE = 10 * 60 * 1000; // 10 minutos, em milissegundos
 
-  const montarUrl = (numPagina) => {
-    const parametros = new URLSearchParams();
-    parametros.append("pagination:page", numPagina);
-    parametros.append("pagination:itemsPerPage", itensPorLote);
-
-    if (nome) {
-      parametros.append("name", nome);
-    }
-
-    if (categoria) {
-      parametros.append("category", categoria);
-    }
-
-    if (!semSubtipo) {
-      const subtipoApi = MAPA_SUBTIPOS[subtipo] || subtipo;
-
-      if (categoria === "Pokémon") {
-        parametros.append("types", subtipoApi);
-      } else if (categoria === "Treinador") {
-        parametros.append("trainerType", subtipoApi);
-      }
-    }
-
-    return `${URL_BASE}/cards?${parametros.toString()}`;
-  };
-
-  const cartasValidas = [];
-  let lote = paginaAtual;
-  let tentativas = 0;
-
-  while (cartasValidas.length < LIMITE_POR_PAGINA && tentativas < 3) {
-    const resposta = await pedirParaApi(montarUrl(lote));
-
-    if (!resposta.ok) {
-      throw new Error(`Erro ao buscar cartas na TCGdex: ${resposta.status}`);
-    }
-
-    let cartas = await resposta.json();
-    if (!Array.isArray(cartas) || cartas.length === 0) {
-      break;
-    }
-
-    const acabouApi = cartas.length < itensPorLote;
-
-    if (ehCategoriaEnergia && !semSubtipo) {
-      const subtipoNormalizado = subtipo.toLowerCase();
-      const querBasica = subtipoNormalizado.includes("básic") || subtipoNormalizado === "normal";
-
-      cartas = cartas.filter((carta) => {
-        const ehBasica = ehEnergiaBasicaPorNome(carta.name);
-        return querBasica ? ehBasica : !ehBasica;
-      });
-    }
-
-    const validasDoLote = await filtrarCartasComImagemValida(cartas);
-
-    for (const carta of validasDoLote) {
-      if (!cartasValidas.some((c) => c.id === carta.id)) {
-        cartasValidas.push(carta);
-      }
-      if (!ehCategoriaEnergia && cartasValidas.length >= LIMITE_POR_PAGINA) {
-        break;
-      }
-    }
-
-    if (acabouApi || ehCategoriaEnergia) {
-      break;
-    }
-
-    lote += 1;
-    tentativas += 1;
+// Baixa a lista COMPLETA de cartas de uma busca (sem paginação) e guarda no cache
+async function buscarListaCompleta(url) {
+  const guardado = cacheListas.get(url);
+  if (guardado && Date.now() - guardado.horario < VALIDADE_CACHE) {
+    return guardado.cartas;
   }
 
-  return ehCategoriaEnergia ? cartasValidas : cartasValidas.slice(0, LIMITE_POR_PAGINA);
+  const resposta = await pedirParaApi(url);
+  if (!resposta.ok) {
+    throw new Error(`Erro ao buscar cartas na TCGdex: ${resposta.status}`);
+  }
+
+  const dados = await resposta.json();
+  const cartas = Array.isArray(dados) ? dados : [];
+
+  cacheListas.set(url, { cartas, horario: Date.now() });
+  return cartas;
+}
+
+// Lista e filtra cartas, 25 por página
+// Devolve { cartas, temMais, totalPaginas }:
+//   cartas       -> as cartas desta página
+//   temMais      -> true se existe uma próxima página (libera o botão "Próxima" no front)
+//   totalPaginas -> quantas páginas existem no total (para mostrar "Página 2 de 10")
+export async function buscarCartas({ nome, categoria, subtipo, pagina } = {}) {
+  const paginaAtual = Math.max(1, Number(pagina) || 1);
+
+  // Monta a busca com os filtros (sem paginação: a TCGdex devolve a lista inteira)
+  const parametros = new URLSearchParams();
+
+  if (nome) {
+    parametros.append("name", nome);
+  }
+
+  if (categoria) {
+    parametros.append("category", categoria);
+  }
+
+  if (!ehSubtipoTodos(subtipo)) {
+    const subtipoApi = MAPA_SUBTIPOS[subtipo] || subtipo;
+
+    if (categoria === "Pokémon") {
+      parametros.append("types", subtipoApi);
+    } else if (categoria === "Treinador") {
+      parametros.append("trainerType", subtipoApi);
+    }
+    // Energia: o filtro Básica/Especial é feito logo abaixo, pelo nome da carta
+  }
+
+  let todas = await buscarListaCompleta(`${URL_BASE}/cards?${parametros.toString()}`);
+
+  // Filtro de Energia Básica/Especial pelo NOME (e não pelo campo energyType da TCGdex,
+  // porque a TCGdex marca algumas energias especiais como "Normal" por engano)
+  if (categoria === "Energia" && !ehSubtipoTodos(subtipo)) {
+    const querBasica = subtipo.toLowerCase().includes("básic");
+    todas = todas.filter((carta) => ehEnergiaBasicaPorNome(carta.name) === querBasica);
+  }
+
+  // 1. Tira as cartas que a TCGdex manda sem imagem ANTES de paginar
+  //    (se tirasse depois, algumas páginas ficariam quase vazias)
+  const comImagem = todas.filter((carta) => typeof carta.image === "string" && carta.image.trim() !== "");
+
+  // 2. Corta só as 25 cartas da página pedida
+  //    Ex: página 1 = posições 0 a 24, página 2 = posições 25 a 49...
+  const inicio = (paginaAtual - 1) * LIMITE_POR_PAGINA;
+  const cartasDaPagina = comImagem.slice(inicio, inicio + LIMITE_POR_PAGINA);
+
+  // 3. Confere se a imagem de cada uma realmente abre (algumas URLs da TCGdex estão quebradas)
+  const cartas = await filtrarCartasComImagemValida(cartasDaPagina);
+
+  return {
+    cartas,
+    temMais: inicio + LIMITE_POR_PAGINA < comImagem.length,
+    totalPaginas: Math.ceil(comImagem.length / LIMITE_POR_PAGINA),
+  };
 }
 
 export async function buscarCartaPorId(id) {
@@ -171,11 +173,9 @@ export async function buscarCartaPorId(id) {
   } else if (carta.category === "Treinador") {
     subtipo = carta.trainerType || null;
   } else if (carta.category === "Energia") {
-    if (carta.energyType === "Normal" || ehEnergiaBasicaPorNome(carta.name)) {
-      subtipo = "Básica";
-    } else {
-      subtipo = carta.energyType || null;
-    }
+    // Decide pelo NOME: a TCGdex marca algumas energias especiais como "Normal" por engano
+    // (ex: "Energia Reversa"), e elas não podem passar de 4 cópias no deck
+    subtipo = ehEnergiaBasicaPorNome(carta.name) ? "Básica" : "Especial";
   }
 
   return {
