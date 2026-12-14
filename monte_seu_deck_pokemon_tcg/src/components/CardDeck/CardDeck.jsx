@@ -1,7 +1,8 @@
 // card da tela Meus Decks 
 import './CardDeck.css';
+import StatusDeck from '../StatusDeck/StatusDeck';
 
-const CardDeck = ({ id, title, imgUrl, imgAlt, onEdit, onView, onDelete }) => {
+const CardDeck = ({ id, title, imgUrl, imgAlt, status, onEdit, onView, onDelete }) => {
 
     return (
         <article className='card-deck'>
@@ -10,6 +11,11 @@ const CardDeck = ({ id, title, imgUrl, imgAlt, onEdit, onView, onDelete }) => {
             </div>
             
             <h3>{title}</h3>
+
+            {/* Válido ou em montagem (só o primeiro problema, para caber no card) */}
+            <div className='card-deck-status'>
+                <StatusDeck status={status} compacto />
+            </div>
 
             <div className="card-deck-btns">
 
