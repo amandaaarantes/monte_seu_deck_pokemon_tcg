@@ -25,7 +25,7 @@ API REST responsável pela autenticação de usuários, consulta e filtragem de 
 | `GET` | `/api/status` | Não | Verifica se o servidor está ativo e respondendo. |
 | `POST` | `/api/cadastro` | Não | Cadastra um novo usuário validando os campos e criptografando a senha. |
 | `POST` | `/api/login` | Não | Autentica o usuário e retorna o token JWT de acesso. |
-| `GET` | `/api/cartas` | Sim | Lista e filtra cartas (`?nome=`, `?categoria=`, `?subtipo=`, `?pagina=`). |
+| `GET` | `/api/cartas` | Sim | Lista e filtra cartas, 25 por página (`?nome=`, `?categoria=`, `?subtipo=`, `?pagina=`). Responde `{ cartas, temMais, totalPaginas }`. |
 | `GET` | `/api/cartas/:id` | Sim | Retorna os detalhes completos de uma carta específica pelo ID. |
 | `GET` | `/api/decks-sugeridos` | Sim | Lista os decks sugeridos de campeonatos com suas cartas de capa. |
 | `GET` | `/api/decks-sugeridos/:id` | Sim | Retorna os detalhes e todas as cartas de um deck sugerido. |
