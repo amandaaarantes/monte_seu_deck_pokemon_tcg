@@ -4,12 +4,14 @@
     min-height: 100vh;
     width: 100%;
     margin: 0;
+    background-color: #1D0E2B;
 }
 
 .landing-main {
     flex: 1;
     display: flex;
     flex-direction: column;
+    background-color: #1D0E2B;
 }
 
 .landing-hero {
@@ -23,12 +25,17 @@
     overflow: hidden;
     padding: 2.5rem 1.5rem;
     box-sizing: border-box;
+    background-color: #1D0E2B;
+    background-image:
+        radial-gradient(circle at 50% 46%, rgba(214, 104, 184, 0.24) 0%, rgba(112, 43, 156, 0.22) 38%, rgba(29, 14, 43, 0) 72%),
+        radial-gradient(circle at 14% 20%, rgba(145, 76, 214, 0.22) 0%, rgba(29, 14, 43, 0) 48%),
+        radial-gradient(circle at 86% 80%, rgba(232, 121, 198, 0.16) 0%, rgba(29, 14, 43, 0) 50%);
 }
 
 .landing-hero-cartas {
     position: absolute;
     z-index: 1;
-    width: clamp(16rem, 36vw, 40rem);
+    width: clamp(14rem, 28vw, 31rem);
     height: auto;
     pointer-events: none;
     user-select: none;
@@ -36,19 +43,21 @@
 
 .landing-hero-cartas-esquerda {
     top: clamp(-1rem, 1vw, 0.75rem);
-    left: clamp(-10rem, -9vw, -4rem);
+    left: clamp(-11rem, -10vw, -5rem);
 }
 
 .landing-hero-cartas-direita {
     bottom: clamp(-2rem, -1.5vw, -1.25rem);
-    right: clamp(-10rem, -9vw, -4rem);
+    right: clamp(-11rem, -10vw, -5rem);
 }
 
 .landing-hero-conteudo {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: clamp(19rem, 52vw, 48rem);
+    max-width: clamp(20rem, 56vw, 52rem);
+    padding-inline: 2rem;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -61,8 +70,8 @@
     margin: 0;
     color: var(--pink);
     font-weight: 900;
-    font-size: clamp(1.75rem, 3vw, 2.65rem);
-    line-height: 1.25;
+    font-size: clamp(1.65rem, 2.5vw, 2.35rem);
+    line-height: 1.22;
     letter-spacing: -0.01em;
     text-shadow: 0 0.0625rem 0.75rem rgba(0, 0, 0, 0.45);
 }
