@@ -98,11 +98,43 @@ monte_seu_deck_pokemon_tcg/
 
 ### Telas, validações e requisitos atendidos no front-end
 - **LandingPage:** Página inicial apresentando a proposta do sistema e acesso para montar baralhos.
-- **Cadastro e Login:** Telas de cadastro e autenticação com validação de campos vazios, e-mail válido e senha/confirmação de senha com no mínimo 4 caracteres, além de bloqueio de e-mail duplicado no back-end.
+- **Cadastro e Login:** Telas de cadastro e autenticação validadas com Zod no front e no back-end (mesmas regras nos dois): campos obrigatórios, e-mail válido, senha e confirmação com no mínimo 4 caracteres e iguais, nome só com letras, data de nascimento real entre 1900 e hoje (31/02 é recusado) e telefone brasileiro válido. Data e telefone ganham máscara automática enquanto o usuário digita, e um e-mail já cadastrado é avisado embaixo do campo.
 - **Rotas Privadas e Autenticação:** Páginas restritas exigem autenticação válida com JWT; tentar acessar diretamente sem estar autenticado bloqueia/redireciona o acesso.
 - **Cards:** Consulta e filtragem de cartas do Pokémon TCG em português integradas à API TCGdex via back-end.
 - **SuggestedDecks e ViewDeck:** Listagem de decks sugeridos de campeonatos e visualização detalhada das cartas que compõem um deck.
-- **MyDecks e BuildYourDeck (CRUD completo):** Criação, leitura, atualização e remoção de decks personalizados do usuário, aplicando as regras de até 60 cartas por deck e no máximo 4 cópias de cada carta (exceto Energia Básica).
+- **MyDecks e BuildYourDeck (CRUD completo):** Criação, leitura, atualização e remoção de decks personalizados do usuário, aplicando as regras de até 60 cartas por deck e no máximo 4 cópias de cada carta (exceto Energia Básica). Cada deck mostra se está **válido** (exatamente 60 cartas e pelo menos 1 Pokémon Básico) ou **em montagem**, com a lista do que falta.
+
+## Telas do sistema
+
+### Página inicial
+![Página inicial](docs/screenshots/inicio.png)
+
+### Login
+![Tela de login](docs/screenshots/login.png)
+
+### Cadastro
+![Tela de cadastro](docs/screenshots/cadastro.png)
+
+### Cartas
+Consulta de cartas com busca por nome e filtros por categoria.
+
+![Tela de cartas](docs/screenshots/cartas.png)
+
+### Monte seu Deck
+Montagem do deck com contador de cartas e status atualizado enquanto o usuário adiciona ou remove cartas.
+
+![Tela de montagem de deck](docs/screenshots/montagem.png)
+
+### Meus Decks
+Decks salvos pelo usuário, com o status de cada um.
+
+![Tela Meus Decks](docs/screenshots/meus-decks.png)
+
+### Visualizar deck
+![Visualização de um deck](docs/screenshots/visualizar-um-deck.png)
+
+### Decks Sugeridos
+![Tela de decks sugeridos](docs/screenshots/decks-sugeridos.png)
 
 ### Integrantes
 - Karol Luiza Paiva Silva — https://github.com/karolluiza06
