@@ -66,8 +66,9 @@ const BuildYourDeck = () => {
     setDeckCards((prev) => {
       const existing = prev.find((item) => item.id === id);
       const cardRef = existing || availableCards.find((item) => item.id === id);
-      const isBasicEnergy =
-        cardRef?.category === "Energia" && cardRef?.subtype === "Básica";
+      // O back-end manda "energiaBasica: true" nas Energias Básicas,
+      // que são as únicas cartas que podem ter mais de 4 cópias no deck
+      const isBasicEnergy = cardRef?.energiaBasica === true;
 
       if (existing) {
         const nextQty = existing.quantity + delta;
