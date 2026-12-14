@@ -27,8 +27,8 @@ API REST responsável pela autenticação de usuários, consulta e filtragem de 
 | `POST` | `/api/login` | Não | Autentica o usuário e retorna o token JWT de acesso. |
 | `GET` | `/api/cartas` | Sim | Lista e filtra cartas (`?nome=`, `?categoria=`, `?subtipo=`, `?pagina=`). |
 | `GET` | `/api/cartas/:id` | Sim | Retorna os detalhes completos de uma carta específica pelo ID. |
-| `GET` | `/api/decks-sugeridos` | Não | Lista os decks sugeridos de campeonatos com suas cartas de capa. |
-| `GET` | `/api/decks-sugeridos/:id` | Não | Retorna os detalhes e todas as cartas de um deck sugerido. |
+| `GET` | `/api/decks-sugeridos` | Sim | Lista os decks sugeridos de campeonatos com suas cartas de capa. |
+| `GET` | `/api/decks-sugeridos/:id` | Sim | Retorna os detalhes e todas as cartas de um deck sugerido. |
 | `GET` | `/api/decks` | Sim | Lista todos os decks salvos pelo usuário autenticado. |
 | `POST` | `/api/decks` | Sim | Cria um novo deck para o usuário (máx. 60 cartas e 4 cópias por carta, exceto Energia Básica). |
 | `PUT` | `/api/decks/:id` | Sim | Atualiza o nome ou as cartas de um deck do usuário. |
