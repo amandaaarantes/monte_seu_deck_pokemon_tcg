@@ -80,13 +80,16 @@ const ViewDeck = () => {
               <div className="view-deck-cards-grid">
                 {deck.cards.map((carta) => (
                   <div key={carta.id} className="view-deck-card-item">
-                    <span className="view-deck-card-qty">
-                      {carta.quantity}x
-                    </span>
                     {carta.imgUrl && (
                       <img src={carta.imgUrl} alt={carta.name} />
                     )}
-                    <p className="view-deck-card-name">{carta.name}</p>
+                    {/* Quantidade e nome ficam embaixo da carta, sem cobrir a imagem */}
+                    <div className="view-deck-card-legenda">
+                      <span className="view-deck-card-qty">
+                        {carta.quantity}x
+                      </span>
+                      <p className="view-deck-card-name">{carta.name}</p>
+                    </div>
                   </div>
                 ))}
               </div>

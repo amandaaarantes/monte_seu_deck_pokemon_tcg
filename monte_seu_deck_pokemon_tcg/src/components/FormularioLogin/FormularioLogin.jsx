@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { FaRegEnvelope, FaEye, FaEyeSlash } from "react-icons/fa";
-import { FcGoogle } from "react-icons/fc";
 import CampoCadastro from "../Campo/Campo";
 import BotaoAuth from "../BotaoAuth/BotaoAuth";
 import { Link } from "react-router-dom";
@@ -8,8 +7,6 @@ import "./FormularioLogin.css";
 
 const FormularioLogin = ({
   onSubmitLogin,
-  onGoogleClick,
-  onEsqueceuSenha,
   erro = "",
   carregando = false,
 }) => {
@@ -105,27 +102,8 @@ const FormularioLogin = ({
           />
         </div>
 
-        <div className="formulario-login-area-google">
-          <button
-            type="button"
-            onClick={onGoogleClick}
-            className="formulario-login-botao-google"
-          >
-            <FcGoogle size={18} aria-hidden="true" />
-            <span>Entrar com Google</span>
-          </button>
-        </div>
-
         <div className="formulario-login-links-abaixo">
-          <button
-            type="button"
-            onClick={onEsqueceuSenha}
-            className="formulario-login-link-botao"
-          >
-            Esqueceu a Senha?
-          </button>
-
-          <Link to="/Cadastro" className="formulario-login-link-botao">
+          <Link to="/cadastro" className="formulario-login-link-botao">
             Não tem conta? Criar conta
           </Link>
         </div>
